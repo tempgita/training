@@ -1,0 +1,1339 @@
+\documentclass[11pt,a4paper,openany]{book}
+
+% --- Core Packages (LuaLaTeX & Canvas Safe) ---
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,twoside,inner=25mm,outer=20mm,top=24mm,bottom=24mm,headheight=22pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\usepackage{hyperref}
+
+% --- Color Palette (MoICS Nepal Inspired: Deep Navy & Crimson) ---
+\definecolor{primary}{RGB}{20,48,86}
+\definecolor{accent}{RGB}{166,38,57}
+\definecolor{slate}{RGB}{71,85,105}
+\definecolor{tint}{RGB}{241,245,249}
+\definecolor{tintstrong}{RGB}{226,232,240}
+\definecolor{warmtint}{RGB}{253,242,244}
+\definecolor{slidetint}{RGB}{248,250,252}
+\definecolor{rulegray}{RGB}{203,213,225}
+\definecolor{bordernavy}{RGB}{30,64,115}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=accent,
+  citecolor=primary,
+  pdftitle={Macroeconomics for Industry, Commerce, and Trade},
+  pdfauthor={Ministry of Industry, Commerce and Supplies (MoICS), Nepal}
+}
+
+% --- Book-Quality Layout & Pagination ---
+\raggedbottom
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% --- Table Column Types (Zero Rivers, Clean Wrapping) ---
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{6pt}
+
+% --- Caption Styling ---
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=primary},
+  textfont={color=slate},
+  skip=6pt,
+  justification=raggedright,
+  singlelinecheck=true
+}
+
+% --- Running Headers & Footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\footnotesize\bfseries\color{primary}\thepage}
+\fancyhead[LO]{\sffamily\footnotesize\color{slate}\nouppercase{\rightmark}}
+\fancyhead[RE]{\sffamily\footnotesize\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\sffamily\footnotesize\color{slate}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% --- Custom Part & Chapter Styling (without titlesec) ---
+\makeatletter
+\renewcommand{\@part}[2][]{%
+  \ifnum \c@secnumdepth >-2\relax
+    \refstepcounter{part}%
+    \addcontentsline{toc}{part}{\thepart\hspace{1em}#1}%
+  \else
+    \addcontentsline{toc}{part}{#1}%
+  \fi
+  \markboth{}{}%
+  \thispagestyle{empty}%
+  \vspace*{55pt}%
+  {\parindent \z@ \raggedright
+    \ifnum \c@secnumdepth >-2\relax
+      {\color{accent}\rule{42pt}{2.5pt}}\par\vspace{12pt}%
+      {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{accent}\MakeUppercase{\partname\nobreakspace\thepart}}%
+      \par\nobreak\vspace{8pt}%
+    \fi
+    {\sffamily\bfseries\fontsize{28}{34}\selectfont\color{primary} #2\par}%
+    \vspace{16pt}%
+    {\color{rulegray}\hrule height 0.8pt}%
+  }%
+  \@endpart
+}
+
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{8pt}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+      \if@mainmatter
+        {\sffamily\bfseries\fontsize{10}{12}\selectfont\color{accent}\MakeUppercase{\@chapapp\space\thechapter}}%
+        \par\nobreak\vspace{4pt}%
+      \fi
+    \fi
+    \interlinepenalty\@M
+    {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{primary} #1\par\nobreak}%
+    \vspace{6pt}%
+    {\color{primary}\hrule height 1.5pt}%
+    \vspace{12pt}%
+  }%
+}
+\renewcommand{\@makeschapterhead}[1]{%
+  \vspace*{8pt}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{primary} #1\par\nobreak}%
+    \vspace{6pt}%
+    {\color{primary}\hrule height 1.5pt}%
+    \vspace{12pt}%
+  }%
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-13pt \@plus -3pt \@minus -2pt}%
+  {4pt \@plus 1.5pt}%
+  {\sffamily\bfseries\large\color{primary}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-9pt \@plus -2pt \@minus -1pt}%
+  {2.5pt \@plus 1pt}%
+  {\sffamily\bfseries\normalsize\color{slate}}}
+\makeatother
+
+% --- Book-Style Callout Boxes with Left Accent Bar ---
+\newcommand{\takeaway}[1]{%
+  \par\vspace{8pt}\noindent%
+  \begin{tikzpicture}
+    \node[fill=tint, inner xsep=11pt, inner ysep=8pt, text width=\dimexpr\linewidth-25pt\relax, align=left] (box) {%
+      {\sffamily\bfseries\footnotesize\color{primary}KEY TAKEAWAY}\\[3pt]%
+      {\small #1}%
+    };
+    \fill[primary] (box.north west) rectangle ([xshift=3pt]box.south west);
+  \end{tikzpicture}\par\vspace{8pt}%
+}
+
+\newcommand{\moicsbox}[2]{%
+  \par\vspace{8pt}\noindent%
+  \begin{tikzpicture}
+    \node[fill=warmtint, inner xsep=11pt, inner ysep=8pt, text width=\dimexpr\linewidth-25pt\relax, align=left] (box) {%
+      {\sffamily\bfseries\footnotesize\color{accent}\MakeUppercase{#1}}\\[3pt]%
+      {\small #2}%
+    };
+    \fill[accent] (box.north west) rectangle ([xshift=3pt]box.south west);
+  \end{tikzpicture}\par\vspace{8pt}%
+}
+
+\newcommand{\slideoutline}[2]{%
+  \par\vspace{10pt}\noindent%
+  \begin{tikzpicture}
+    \node[fill=slidetint, draw=rulegray, line width=0.5pt, inner xsep=11pt, inner ysep=9pt, text width=\dimexpr\linewidth-25pt\relax, align=left] (box) {%
+      {\sffamily\bfseries\small\color{primary}PRESENTATION SLIDES \textbar\ #1}\par\vspace{4pt}%
+      {\color{rulegray}\hrule height 0.5pt}\vspace{5pt}%
+      {\small\setlength{\parskip}{2pt}\setlength{\itemsep}{1pt}#2}%
+    };
+    \fill[bordernavy] (box.north west) rectangle ([xshift=3pt]box.south west);
+  \end{tikzpicture}\par\vspace{8pt}%
+}
+
+% --- Compact List Spacing ---
+\let\olditemize\itemize
+\renewcommand{\itemize}{\olditemize\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+\let\oldenumerate\enumerate
+\renewcommand{\enumerate}{\oldenumerate\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}
+
+\begin{document}
+
+% ============================================================================
+% FRONT MATTER
+% ============================================================================
+\frontmatter
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \noindent\color{primary}\rule{\linewidth}{4pt}\par
+  \vspace{2pt}
+  \noindent\color{accent}\rule{\linewidth}{1.5pt}\par
+  \vspace{28pt}
+
+  {\sffamily\bfseries\small\color{accent}TRAINING MANUAL \& REFERENCE GUIDE}\par
+  \vspace{12pt}
+
+  {\sffamily\bfseries\fontsize{28}{34}\selectfont\color{primary}Macroeconomics for Industry,\\Commerce, and Trade\par}
+  \vspace{14pt}
+
+  {\sffamily\fontsize{14}{19}\selectfont\color{slate}From First Principles to Applied Macroeconomic Diagnostics,\\Trade Statistics, and Policy Analysis\par}
+  \vspace{28pt}
+
+  \begin{tikzpicture}
+    \fill[primary] (0,0) rectangle (2.8,0.12);
+    \fill[accent] (2.9,0) rectangle (4.2,0.12);
+  \end{tikzpicture}
+
+  \vfill
+
+  \noindent\colorbox{tint}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{8pt}
+      {\sffamily\bfseries\small\color{primary}PREPARED FOR}\\[4pt]
+      {\large\textbf{Ministry of Industry, Commerce and Supplies (MoICS)}}\\[2pt]
+      {\color{slate}Government of Nepal}\\[8pt]
+      {\sffamily\bfseries\small\color{primary}PEDAGOGICAL DESIGN}\\[4pt]
+      {\small\textbf{Part I (Chapters 1--5):} Intuitive Island Parables (Robinson Crusoe, Friday, and Maya)}\\[2pt]
+      {\small\textbf{Part II (Chapters 6--10):} Formal Indicators, Policy, BOP/Trade Data \& Nepal--Sri Lanka Diagnostics}\\[2pt]
+      {\small\textbf{Companion Tools:} Ready-to-use Presentation Slide Outlines included in every chapter.}
+      \vspace{8pt}
+    }%
+  }
+
+  \vspace{24pt}
+  {\sffamily\small\color{slate}Kathmandu, Nepal \hfill Edition 1.0}
+\end{titlepage}
+
+\chapter*{Preface: How to Use This Guide}
+\addcontentsline{toc}{chapter}{Preface: How to Use This Guide}
+
+This learning guide is designed for officers and staff of the \textbf{Ministry of Industry, Commerce and Supplies (MoICS)} of Nepal. Its goal is to bridge everyday intuition and formal macroeconomic analysis so that non-specialist civil servants can read economic reports critically, interpret trade and balance-of-payments figures accurately, and connect macroeconomic policy to industrial and commercial outcomes.
+
+\section*{Structure of the Book}
+The guide progresses systematically from a simple, intuitive world to real-world policy diagnostics in ten chapters divided into two parts:
+
+\begin{itemize}
+  \item \textbf{Part I: Intuitive Foundations (Chapters 1--5)} strips away complex jargon and uses a Robinson Crusoe-style island story to build the five core sectors of an economy from scratch:
+  \begin{enumerate}
+    \item \emph{One-Agent Economy:} Scarcity, opportunity cost, capital accumulation, and the Production Possibility Frontier.
+    \item \emph{Two-Agent Economy:} Specialization, comparative advantage, and the emergence of households and firms.
+    \item \emph{Three-Agent Economy:} Introducing Maya (Government) to explain taxation, public goods, and shared trade infrastructure.
+    \item \emph{Four-Agent Economy:} Introducing shell coins as money and simple borrowing/lending to connect savers with borrowers.
+    \item \emph{Small Open Economy (SOE):} Opening the island to a neighboring mainland to explain price-taking behavior, exchange rates, exports, imports, and remittances.
+  \end{enumerate}
+
+  \item \textbf{Part II: Formal Macroeconomics, Policy, and Diagnostics (Chapters 6--10)} transitions from the island parable to formal macroeconomic measurement, policy trade-offs, and applied data retrieval using concrete comparisons between \textbf{Nepal} and \textbf{Sri Lanka}:
+  \begin{enumerate}
+    \setcounter{enumi}{5}
+    \item \emph{Measuring the Macroeconomy:} Sectoral indicators, value added vs.\ double counting, GDP vs.\ GNI, and real vs.\ nominal metrics.
+    \item \emph{Fiscal and Monetary Policy:} Taxes, customs tariffs (revenue vs.\ industrial protection), and pegged vs.\ flexible exchange rate regimes.
+    \item \emph{External Sector Mechanics:} Balance of Payments (BOP), Current Account, Terms of Trade, NEER/REER, and reconciling Customs (CIF) vs.\ NRB (FOB) trade data.
+    \item \emph{Macroeconomic Diagnostics:} Reading vital signs---import cover, fiscal deficits, debt structure, and twin deficits---to understand why Sri Lanka crashed in 2022 while Nepal stabilized.
+    \item \emph{Obtaining Macroeconomic Data:} A practical directory of Nepal's domestic portals (DoC, TEPC, NRB, NSO, MoF) and international databases (IMF, World Bank, UN Comtrade, ITC Trade Map), plus four golden data-hygiene rules.
+  \end{enumerate}
+\end{itemize}
+
+Every chapter concludes with a \textbf{MoICS Policy Connection}, a \textbf{Key Takeaway}, and a structured \textbf{Presentation Slide Outline} ready for internal briefings or training workshops.
+
+\tableofcontents
+
+% ============================================================================
+% MAIN MATTER
+% ============================================================================
+\mainmatter
+
+\part{Intuitive Foundations: The Island Economy}
+
+% ============================================================================
+% CHAPTER 1
+% ============================================================================
+\chapter{One-Agent Economy: Scarcity, Capital, and the Production Frontier}
+
+A one-agent economy strips away markets, money, and government to reveal the physical laws of production, scarcity, and investment that govern every real economy.
+
+\section{The Single-Product Economy: Output Equals Income}
+Imagine Robinson Crusoe washed ashore on an uninhabited island where the only food source is wild coconuts. Crusoe works 8 hours a day and gathers 16 coconuts (2 coconuts per hour).
+
+In this single-product world, three foundational macroeconomic identities hold automatically:
+\begin{itemize}
+  \item \textbf{Production = Income = Consumption:} Crusoe produces 16 coconuts, earns a real income of 16 coconuts, and consumes 16 coconuts. There is no distinction between supply and demand because the producer and the consumer are the same person.
+  \item \textbf{No Surplus, No Growth:} Because coconuts spoil within a day and Crusoe has no tools, his entire daily output is consumed immediately. The economy is stuck in a subsistence equilibrium---output can only grow if Crusoe works longer hours (increasing labor input) or discovers a better way to harvest (increasing productivity).
+\end{itemize}
+
+\section{Moving to a Multi-Product Economy: Scarcity and Opportunity Cost}
+Crusoe soon realizes that coastal waters hold abundant fish, though catching them by hand is slow---he can catch 1 fish per hour. Still having only 8 hours of daylight labor, Crusoe now faces an allocation problem across two goods: coconuts ($C$) and fish ($F$).
+
+\begin{itemize}
+  \item \textbf{Resource Constraint:} $L_C + L_F = 8$ hours, where $L_C$ is hours spent gathering coconuts and $L_F$ is hours spent fishing.
+  \item \textbf{Opportunity Cost:} Every hour Crusoe shifts from coconuts to fishing yields 1 fish, but costs him 2 coconuts. The opportunity cost of 1 fish is 2 coconuts; the opportunity cost of 1 coconut is 0.5 fish.
+\end{itemize}
+
+\begin{table}[!ht]
+  \centering
+  \caption{Crusoe's Daily Production Possibility Schedule}
+  \small
+  \begin{tabularx}{\linewidth}{LCCCC}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Allocation Scenario} & \textbf{Hours on Coconuts ($L_C$)} & \textbf{Hours on Fish ($L_F$)} & \textbf{Coconuts ($2 \times L_C$)} & \textbf{Fish ($1 \times L_F$)} \\
+    \midrule
+    A (All Coconuts) & 8 & 0 & 16 & 0 \\
+    B (Mixed Diet)   & 6 & 2 & 12 & 2 \\
+    C (Balanced)     & 4 & 4 & 8  & 4 \\
+    D (All Fish)     & 0 & 8 & 0  & 8 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Plotting combinations A through D gives Crusoe's \textbf{Production Possibility Frontier (PPF)}---the boundary of maximum attainable output given his available labor and technology. Any point inside the PPF (e.g., 6 coconuts and 2 fish) represents underutilized labor (unemployment or idle capacity); any point outside (e.g., 12 coconuts and 4 fish) is physically unattainable without more resources or better tools.
+
+\section{Saving and Capital Accumulation: How an Economy Grows}
+Suppose Crusoe wants to push his PPF outward. To catch more fish per hour, he needs a woven fishing net---a \textbf{capital good ($K$)} that is not eaten directly, but increases future productivity. Building the net requires 4 hours of labor weaving palm fibers.
+
+Here is the fundamental macroeconomics of investment:
+\begin{enumerate}
+  \item \textbf{Saving means forgone consumption:} To free up 4 hours to weave the net today, Crusoe must cut his coconut harvest from 16 to 8 coconuts (consuming 8 instead of 16). In real terms, his \textbf{saving ($S$)} is the 8 coconuts of consumption he gave up.
+  \item \textbf{Investment creates future capacity:} Those 4 hours of weaving become \textbf{investment ($I$)}: producing the fishing net. In a closed one-agent economy, real saving equals real investment ($S = I$).
+  \item \textbf{Productivity shift:} Once the net is complete, Crusoe's fishing productivity jumps from 1 fish/hour to 3 fish/hour. With 4 hours on coconuts and 4 hours fishing, he now produces 8 coconuts and 12 fish---an output combination that was previously impossible.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.78\linewidth,
+      height=6.2cm,
+      xlabel={Fish ($F$)},
+      ylabel={Coconuts ($C$)},
+      xmin=0, xmax=26,
+      ymin=0, ymax=19,
+      grid=both,
+      grid style={draw=rulegray!50},
+      axis lines=left,
+      legend pos=north east,
+      legend style={font=\small, draw=rulegray}
+    ]
+      % Initial PPF: C = 16 - 2F (F from 0 to 8)
+      \addplot[primary, very thick, mark=*] coordinates {(0,16) (2,12) (4,8) (8,0)};
+      \addlegendentry{Initial PPF (Hand Fishing)}
+      % Expanded PPF: C = 16 - (2/3)F (F from 0 to 24)
+      \addplot[accent, very thick, dashed, mark=square*] coordinates {(0,16) (12,8) (24,0)};
+      \addlegendentry{Expanded PPF (With Net, $K$)}
+      % Labels
+      \node[above right, font=\scriptsize, color=primary] at (axis cs:0,16) {A (0,16)};
+      \node[below left, font=\scriptsize, color=primary] at (axis cs:2,12) {B (2,12)};
+      \node[below left, font=\scriptsize, color=primary] at (axis cs:4,8) {C (4,8)};
+      \node[above right, font=\scriptsize, color=primary] at (axis cs:8,0) {D (8,0)};
+      \node[above right, font=\scriptsize, color=accent] at (axis cs:12,8) {New (12,8)};
+      \draw[->, >=Stealth, thick, slate] (axis cs:4,8) -- (axis cs:11.6,8) node[midway, above, font=\scriptsize] {Capital shift};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Outward Shift of Crusoe's Production Possibility Frontier via Capital Accumulation}
+\end{figure}
+
+\moicsbox{MoICS Policy Parallel}{%
+  Even in a modern ministry, industrial development follows Crusoe's rule: expanding manufacturing or export capacity requires diverting current resources into capital formation (machinery, industrial zones, skills) rather than immediate consumption.
+}
+
+\takeaway{Economic growth requires sacrificing current consumption to build productive capital, which shifts the economy's Production Possibility Frontier outward.}
+
+\slideoutline{Chapter 1: The One-Agent Economy}{%
+  \textbf{Slide 1.1: The Single-Product Island (Subsistence Equilibrium)}
+  \begin{itemize}
+    \item \textbf{Visual:} Robinson Crusoe harvesting coconuts (8 hrs = 16 coconuts).
+    \item \textbf{Core Identity:} Output ($Y$) = Income = Consumption ($C$).
+    \item \textbf{Key Takeaway:} Without tools or trade, all output is consumed immediately---zero surplus, zero economic growth.
+  \end{itemize}
+  \textbf{Slide 1.2: Multi-Product Economy \& Opportunity Cost}
+  \begin{itemize}
+    \item \textbf{Scenario:} Crusoe divides 8 hours between Coconuts (2/hr) and Fish (1/hr).
+    \item \textbf{Opportunity Cost:} Catching 1 fish requires giving up 2 coconuts.
+    \item \textbf{Production Possibility Frontier (PPF):} On the curve = full employment of labor; inside the curve = idle capacity / unemployment; outside the curve = unattainable with current technology.
+  \end{itemize}
+  \textbf{Slide 1.3: Saving, Capital, and Growth}
+  \begin{itemize}
+    \item \textbf{The Trade-Off:} Crusoe sacrifices 8 coconuts today (4 hours) to weave a fishing net (Capital, $K$).
+    \item \textbf{Closed-Economy Identity:} Saving ($S$) = Investment ($I$).
+    \item \textbf{Result:} Fishing productivity triples ($1 \rightarrow 3$ fish/hr), shifting the entire PPF outward.
+    \item \textbf{MoICS Policy Link:} Industrial expansion requires diverting current resources into productive capital (machinery, industrial parks, logistics) rather than immediate consumption.
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 2
+% ============================================================================
+\chapter{Two-Agent Economy: Specialization, Comparative Advantage, and Gains from Trade}
+
+Introducing a second person turns isolated survival into an economy---demonstrating why specialization and trade generate wealth even when one party is better at producing everything.
+
+\section{Introducing Friday: Absolute vs.\ Comparative Advantage}
+Suppose a second castaway, Friday, washes ashore on the other side of the island. Like Crusoe, Friday works 8 hours a day, and both value a balanced diet of coconuts and fish. However, their skills differ:
+\begin{itemize}
+  \item \textbf{Crusoe's Productivity (per hour):} 2 coconuts OR 1 fish. (Max daily output: 16 coconuts or 8 fish.)
+  \item \textbf{Friday's Productivity (per hour):} 4 coconuts OR 4 fish. (Max daily output: 32 coconuts or 32 fish.)
+\end{itemize}
+
+Notice that Friday has an \textbf{absolute advantage} in both goods---he produces more coconuts per hour (4 vs.\ 2) and more fish per hour (4 vs.\ 1) than Crusoe. A common intuition among non-economists is that Friday gains nothing from trading with someone less productive across the board. \textbf{Comparative advantage} proves this intuition wrong.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Absolute Productivity and Opportunity Costs}
+  \small
+  \begin{tabularx}{\linewidth}{P{1.9cm}ccLL}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Producer} & \textbf{Coconuts/Hr} & \textbf{Fish/Hr} & \textbf{Opp.\ Cost of 1 Fish} & \textbf{Opp.\ Cost of 1 Coconut} \\
+    \midrule
+    Crusoe & 2 & 1 & 2 coconuts (higher cost) & 0.5 fish (lower cost $\rightarrow$ \textbf{Comparative Advantage}) \\
+    Friday & 4 & 4 & 1 coconut (lower cost $\rightarrow$ \textbf{Comparative Advantage}) & 1.0 fish (higher cost) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Why opportunity cost dictates trade:} For Friday to catch 1 extra fish, he gives up 1 coconut. For Crusoe to catch 1 extra fish, he gives up 2 coconuts. Therefore, \textbf{Friday is the lower-cost producer of fish}, while \textbf{Crusoe is the lower-cost producer of coconuts} (giving up only 0.5 fish per coconut vs.\ Friday's 1 fish).
+
+\section{Worked Numerical Example: Autarky vs.\ Trade}
+Compare total island output before trade (autarky) and after specialization and trade:
+
+\textbf{Case A: No Trade (Autarky --- each splits 8 hours 50/50)}
+\begin{itemize}
+  \item Crusoe (4 hrs coconuts, 4 hrs fish): Produces and consumes \textbf{8 coconuts + 4 fish}.
+  \item Friday (4 hrs coconuts, 4 hrs fish): Produces and consumes \textbf{16 coconuts + 16 fish}.
+  \item \textbf{Total Island Output:} 24 coconuts + 20 fish.
+\end{itemize}
+
+\textbf{Case B: Specialization and Voluntary Trade}
+\begin{itemize}
+  \item Crusoe specializes in coconuts (8 hrs coconuts, 0 hrs fish): Produces \textbf{16 coconuts + 0 fish}.
+  \item Friday shifts mostly to fish (3 hrs coconuts, 5 hrs fish): Produces \textbf{12 coconuts + 20 fish}.
+  \item \textbf{Total Island Output:} 28 coconuts + 20 fish (\textbf{+4 coconuts created out of thin air} simply by reallocating labor!).
+\end{itemize}
+
+\textbf{The Exchange (Terms of Trade):} For both to benefit, the island exchange rate (price) must sit between their two opportunity costs: \textbf{1 fish must trade for between 1 and 2 coconuts}. Suppose they agree on \textbf{1 fish = 1.5 coconuts}, and Crusoe trades \textbf{6 coconuts} to Friday in exchange for \textbf{4 fish}:
+\begin{itemize}
+  \item \textbf{Crusoe ends up with:} $16 - 6 = 10$ coconuts and $4$ fish (+2 coconuts better off than autarky).
+  \item \textbf{Friday ends up with:} $12 + 6 = 18$ coconuts and $20 - 4 = 16$ fish (+2 coconuts better off than autarky).
+\end{itemize}
+
+\section{Emergence of Households, Firms, and Markets}
+Once Crusoe and Friday trade regularly, the economy separates into two distinct functional roles---even if the same individuals perform both:
+\begin{itemize}
+  \item \textbf{Firms (Production Units):} Organize labor and capital to produce coconuts or fish for exchange.
+  \item \textbf{Households (Consumption Units):} Supply labor to firms, earn income from output sold, and purchase goods to consume.
+\end{itemize}
+
+This creates the \textbf{basic two-sector circular flow}:
+\begin{enumerate}
+  \item \textbf{Real Flow:} Households supply labor to firms; firms supply goods (coconuts and fish) to households.
+  \item \textbf{Exchange / Value Flow:} Output earned as income flows back to firms as expenditure ($\text{Output} = \text{Income} = \text{Expenditure}$).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={rectangle, draw=primary, fill=tint, rounded corners=4pt, minimum width=3.4cm, minimum height=1.2cm, align=center, font=\sffamily\bfseries\small\color{primary}},
+    flow/.style={->, >=Stealth, thick}
+  ]
+    \node[box] (hh) at (0,0) {Households\\{\scriptsize\normalfont(Consumers / Labor)}};
+    \node[box] (firm) at (7.5,0) {Firms\\{\scriptsize\normalfont(Producers)}};
+
+    % Inner Real Flow
+    \draw[flow, primary] (hh.north east) to[bend left=22] node[above, font=\scriptsize, color=primary] {Labor Inputs (Real Flow)} (firm.north west);
+    \draw[flow, primary] (firm.south west) to[bend left=22] node[below, font=\scriptsize, color=primary] {Coconuts \& Fish (Real Flow)} (hh.south east);
+
+    % Outer Value Flow
+    \draw[flow, accent, dashed] (firm.north) to[bend right=45] node[above, font=\scriptsize, color=accent] {Income / Factor Payments (Value Flow)} (hh.north);
+    \draw[flow, accent, dashed] (hh.south) to[bend right=45] node[below, font=\scriptsize, color=accent] {Consumption Spending (Value Flow)} (firm.south);
+  \end{tikzpicture}
+  \caption{The Two-Sector Circular Flow: Real Flows vs.\ Value Flows}
+\end{figure}
+
+\moicsbox{MoICS Policy Parallel}{%
+  Trade policy debates often focus on \textbf{absolute advantage} (``Can Nepali factories produce cheaper than Indian or Chinese factories across all goods?''). Comparative advantage shows that a smaller economy does not need to beat large neighbors in every sector---it gains by concentrating resources in industries where its \textbf{relative opportunity cost} is lowest (e.g., hydropower-intensive manufacturing, specialty agro-products, tourism services, niche IT/BPO) and importing goods where domestic opportunity costs are high.
+}
+
+\takeaway{Trade is driven by relative opportunity costs (comparative advantage), allowing specialization to expand total output so every trading partner consumes beyond their individual Production Possibility Frontier.}
+
+\slideoutline{Chapter 2: The Two-Agent Economy}{%
+  \textbf{Slide 2.1: Absolute vs.\ Comparative Advantage}
+  \begin{itemize}
+    \item \textbf{Enter Friday:} 4 coconuts/hr or 4 fish/hr (faster than Crusoe in both activities = Absolute Advantage).
+    \item \textbf{The Core Question:} Should Friday trade with someone less productive at everything?
+    \item \textbf{The Answer:} Yes---trade is driven by Opportunity Cost (Comparative Advantage), not absolute speed: Crusoe (1 Coconut = 0.5 Fish $\rightarrow$ Comparative advantage in Coconuts); Friday (1 Fish = 1.0 Coconut $\rightarrow$ Comparative advantage in Fish).
+  \end{itemize}
+  \textbf{Slide 2.2: Gains from Trade (Numerical Proof)}
+  \begin{itemize}
+    \item \textbf{Autarky (50/50 split):} Crusoe (8C, 4F) + Friday (16C, 16F) = 24 Coconuts, 20 Fish.
+    \item \textbf{Specialization:} Crusoe (16C, 0F) + Friday (12C, 20F) = 28 Coconuts, 20 Fish (+4 coconuts gained).
+    \item \textbf{Terms of Trade (1 Fish = 1.5 Coconuts):} Crusoe trades 6C for 4F $\rightarrow$ keeps 10C, 4F (+2C gain); Friday trades 4F for 6C $\rightarrow$ keeps 18C, 16F (+2C gain).
+  \end{itemize}
+  \textbf{Slide 2.3: Households, Firms, and the Circular Flow}
+  \begin{itemize}
+    \item \textbf{Inner Loop (Real Flow):} Labor $\rightarrow$ Firms; Goods \& Services $\rightarrow$ Households.
+    \item \textbf{Outer Loop (Income/Expenditure Flow):} Factor Payments $\rightarrow$ Households; Consumption Spending $\rightarrow$ Firms.
+    \item \textbf{MoICS Takeaway:} Nepal does not need absolute cost superiority in every sector to benefit from trade---policy should target sectors with the lowest domestic opportunity cost.
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 3
+% ============================================================================
+\chapter{Three-Agent Economy: Adding the Government}
+
+With only Crusoe and Friday on the island, a governing council feels abstract. To make the story convincing, a third character arrives on the island---giving us three real people with distinct economic roles.
+
+\section{Meet Maya: The Third Character (Government)}
+One morning, a third castaway named \textbf{Maya}---an experienced former ship captain and harbor master---washes ashore. Unlike Crusoe (who gathers coconuts) and Friday (who catches fish), Maya knows how to build coastal structures, measure fair weights, and organize community projects.
+
+\begin{itemize}
+  \item \textbf{The Problem:} Ocean waves keep smashing Crusoe and Friday's canoes on the rocky beach, and heavy rains wash out the trail between them. They need a \textbf{stone pier} and a \textbf{cleared road}. Neither Crusoe nor Friday wants to spend weeks building them alone while the other uses them for free.
+  \item \textbf{The Agreement:} Crusoe and Friday ask Maya to serve as the island's full-time \textbf{Government Administrator}. Her job is to:
+  \begin{enumerate}
+    \item Build and maintain shared trade infrastructure (the stone pier, the road, and a signal beacon).
+    \item Set fair trading rules and standard weights so nobody gets cheated.
+    \item Keep peace and settle disputes when disagreements arise.
+  \end{enumerate}
+\end{itemize}
+
+\section{How Maya (Government) Works with Crusoe and Friday}
+Because Maya spends her day managing the pier, maintaining the road, and keeping order, she does not climb palm trees or catch fish. How does she eat and get materials to build the pier?
+\begin{enumerate}
+  \item \textbf{Collecting Taxes ($T$):} Crusoe and Friday each agree to give Maya \textbf{1 out of every 10 coconuts and fish} they produce. This regular contribution is \textbf{Taxation ($T$)}.
+  \item \textbf{Government Spending ($G$):} Maya uses part of this food to sustain herself while working (public administration) and uses the rest to pay Crusoe and Friday for extra hours spent hauling stones for the pier (\textbf{Government Spending, $G$}).
+  \item \textbf{Helping in Emergencies:} When a storm injures Friday's arm and he cannot fish for a week, Maya shares stored coconuts from the tax reserve so Friday recovers without going hungry.
+\end{enumerate}
+
+\textbf{The Result:} Once Maya completes the stone pier and clears the road, canoes stop breaking, travel time drops in half, and total island trade expands. Both Crusoe and Friday end up with more food than they had before paying taxes.
+
+\section{The Three-Part Economy Formula}
+Now that three characters share the island's work, everything produced on the island ($Y$) goes to one of three places:
+\begin{align*}
+  \text{Total Island Output } (Y) &= \text{Household Spending } (C) \\
+  &\quad + \text{Business Tools/Investment } (I) + \text{Government Spending } (G)
+\end{align*}
+
+\begin{itemize}
+  \item \textbf{Budget Balance:}
+  \begin{itemize}
+    \item If \textbf{Taxes ($T$) = Government Spending ($G$)}, Maya's budget is balanced.
+    \item If \textbf{Government Spending ($G$) $>$ Taxes ($T$)}, Maya has a \textbf{budget deficit}---she must borrow extra coconuts and fish saved by Crusoe and Friday to finish building the pier. If she borrows too much, fewer resources remain for making fishing nets and tools.
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={rectangle, draw=primary, fill=tint, rounded corners=4pt, minimum width=3.1cm, minimum height=1.1cm, align=center, font=\sffamily\bfseries\small\color{primary}},
+    gov/.style={rectangle, draw=accent, fill=warmtint, rounded corners=4pt, minimum width=3.4cm, minimum height=1.1cm, align=center, font=\sffamily\bfseries\small\color{accent}},
+    flow/.style={->, >=Stealth, thick}
+  ]
+    \node[box] (hh) at (-3.6,0) {Households\\{\scriptsize\normalfont(Crusoe \& Friday)}};
+    \node[box] (firm) at (3.6,0) {Firms\\{\scriptsize\normalfont(Producers)}};
+    \node[gov] (gov) at (0,3.0) {Government (Maya)\\{\scriptsize\normalfont(Pier, Road, Fair Rules)}};
+
+    \draw[flow, primary] (hh) -- node[above, font=\scriptsize] {Labor} node[below, font=\scriptsize] {Goods \& Income} (firm);
+    \draw[flow, accent] (hh.north) -- node[left, font=\scriptsize, align=right] {Taxes ($T$)} (gov.south west);
+    \draw[flow, accent] (firm.north) -- node[right, font=\scriptsize, align=left] {Taxes ($T$)} (gov.south east);
+    \draw[flow, primary, dashed] (gov.south) -- node[fill=white, font=\scriptsize, inner sep=2pt] {Public Infrastructure \& Spending ($G$)} (0,0.4);
+  \end{tikzpicture}
+  \caption{The Three-Sector Economy with Maya as Government Administrator}
+\end{figure}
+
+\moicsbox{MoICS Policy Connection}{%
+  Just like Maya building the stone pier and setting fair weights, Nepal's government (through MoICS and partner agencies) builds shared trade infrastructure---dry ports, customs offices, highways, and quality-testing labs---and enforces trade standards. Private businesses cannot build these alone, yet without them, commerce slows down.
+}
+
+\takeaway{A dedicated government sector (Maya) collects taxes to build shared infrastructure and enforce rules that private producers cannot build alone, making commerce smoother for everyone.}
+
+\slideoutline{Chapter 3: The Three-Agent Economy}{%
+  \textbf{Slide 3.1: Meet Maya --- Why the Island Needs a Government}
+  \begin{itemize}
+    \item \textbf{The New Character:} Maya (former harbor master) becomes the full-time Government Administrator.
+    \item \textbf{The Problem:} Canoes break on rocky shores; jungle paths wash out. Neither Crusoe nor Friday will build a pier alone for the other to use free.
+    \item \textbf{Maya's Role:} Build shared infrastructure (pier, road), enforce fair trade rules, and settle disputes.
+  \end{itemize}
+  \textbf{Slide 3.2: Taxes ($T$) and Government Spending ($G$)}
+  \begin{itemize}
+    \item \textbf{Taxes ($T$):} Crusoe and Friday contribute 10\% of their harvest to support Maya's work.
+    \item \textbf{Government Spending ($G$):} Maya builds the stone pier, maintains the road, and provides emergency support.
+    \item \textbf{The Payoff:} Safer landings and faster transport expand total trade---everyone ends up better off.
+  \end{itemize}
+  \textbf{Slide 3.3: The Three-Sector Formula \& Budget Balance}
+  \begin{itemize}
+    \item \textbf{Simple Formula:} $\text{Total Output } (Y) = \text{Households } (C) + \text{Business Tools } (I) + \text{Government } (G)$.
+    \item \textbf{Budget Balance:} Balanced: Taxes ($T$) = Spending ($G$). Deficit: Spending ($G$) $>$ Taxes ($T$) $\rightarrow$ Government borrows private savings.
+    \item \textbf{MoICS Takeaway:} Dry ports, customs checkpoints, and testing labs are Nepal's ``stone piers'' that keep trade flowing.
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 4
+% ============================================================================
+\chapter{Four-Agent Economy: Adding the Monetary Sector}
+
+So far, Crusoe, Friday, and Maya have traded goods directly---swapping baskets of coconuts for fish and paying taxes in food. As daily trade grows, direct swapping becomes inconvenient, leading all three to introduce a \textbf{Monetary Sector} using \textbf{shell coins}.
+
+\section{Why Direct Swapping Slows Down Trade}
+Imagine Crusoe wants fish from Friday today, so he brings a basket of coconuts. However, Friday already has enough coconuts and only wants palm rope---or wants to wait until next week to receive anything in return.
+
+\begin{itemize}
+  \item \textbf{The Problem:} Coconuts and fish are bulky to carry, fish spoil quickly, and direct swapping only works if both people happen to want what the other has at the exact same time.
+  \item \textbf{The Solution:} Crusoe, Friday, and Maya agree to use rare, polished \textbf{white shell coins} as the island's shared money. Everyone agrees on simple prices:
+  \begin{itemize}
+    \item \textbf{1 Coconut = 1 Shell Coin}
+    \item \textbf{1 Fish = 2 Shell Coins}
+  \end{itemize}
+\end{itemize}
+
+Now, Crusoe can sell coconuts to Friday for Shell Coins, pay his taxes to Maya in Shell Coins, and keep leftover Shell Coins in a pouch to buy fish next week without anything spoiling.
+
+\section{Borrowing and Lending Shell Coins (Basic Credit)}
+Once Shell Coins are used on the island, the three characters also start \textbf{lending and borrowing} shells from one another:
+\begin{enumerate}
+  \item \textbf{Saving (Lending):} Crusoe harvests extra coconuts this week, sells them for \textbf{10 Shell Coins}, and only needs 6 Shell Coins for his daily meals. He has \textbf{4 spare Shell Coins} saved up.
+  \item \textbf{Borrowing to Build Tools:} Friday wants to spend two days building a larger fishing canoe, which means he won't catch any fish---or earn any Shell Coins---during those two days. Friday \textbf{borrows the 4 spare Shell Coins} from Crusoe to buy food while he builds the canoe.
+  \item \textbf{Repaying with a Small Reward (Interest):} Once the new canoe is finished, Friday catches twice as many fish. He sells them and repays Crusoe \textbf{5 Shell Coins} (the 4 borrowed shells plus 1 extra shell as a thank-you for waiting).
+  \item \textbf{Government Borrowing Too:} Similarly, if Maya needs extra supplies to repair the stone pier after a storm before taxes are collected, she can borrow spare Shell Coins from Crusoe or Friday and repay them once taxes come in.
+\end{enumerate}
+
+\section{How the Monetary Sector Connects Everything}
+Adding money and borrowing/lending does not create coconuts or fish by itself, but it acts like oil in an engine:
+\begin{itemize}
+  \item Makes buying and selling effortless (no need for direct bartering).
+  \item Lets people save without food spoiling.
+  \item Moves spare savings from someone who doesn't need them today (Crusoe) to someone who wants to build productive tools today (Friday) or fix public infrastructure (Maya).
+\end{itemize}
+
+\moicsbox{MoICS Policy Connection}{%
+  In any economy, money and credit connect savers with businesses and government. When Nepali exporters or manufacturers can easily borrow funds from savers (through the financial system) to buy machinery or raw materials, production and trade grow smoothly.
+}
+
+\takeaway{Money (shell coins) eliminates bartering friction, while borrowing and lending channel one person's spare savings into another person's productive tools or public projects.}
+
+\slideoutline{Chapter 4: The Four-Agent Economy}{%
+  \textbf{Slide 4.1: Why Introduce Shell Coins (Money)?}
+  \begin{itemize}
+    \item \textbf{The Barter Headache:} Direct swapping fails when wants don't match, and fish/coconuts spoil.
+    \item \textbf{The Island Agreement:} Crusoe, Friday, and Maya agree to use Shell Coins as money.
+    \item \textbf{Simple Benefits:} Easy buying and selling (1 Coconut = 1 Shell; 1 Fish = 2 Shells); easy saving without food spoiling; easy tax payments to Maya.
+  \end{itemize}
+  \textbf{Slide 4.2: Borrowing and Lending Among the Three Characters}
+  \begin{itemize}
+    \item \textbf{Crusoe (Saver/Lender):} Saves 4 spare Shell Coins from coconut sales.
+    \item \textbf{Friday (Borrower/Investor):} Borrows 4 Shell Coins to buy food while building a bigger canoe.
+    \item \textbf{Repayment:} Friday catches more fish and repays 5 Shell Coins (4 principal + 1 extra reward).
+    \item \textbf{Maya (Government):} Can also borrow spare shells to repair the pier and repay from future taxes.
+  \end{itemize}
+  \textbf{Slide 4.3: Role of the Monetary Sector in the Economy}
+  \begin{itemize}
+    \item \textbf{Two Flows Now:} Real Flow (coconuts, fish, labor, and tools) and Money Flow (Shell Coins moving between Households, Firms, Government, and Savers/Borrowers).
+    \item \textbf{MoICS Takeaway:} Money and credit turn idle savings into active business investment, helping producers expand capacity.
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 5
+% ============================================================================
+\chapter{Small Open Economy (SOE): Opening the Island to External Trade}
+
+In the final chapter of our island story, a large trading ship from a big neighboring mainland drops anchor near Maya's stone pier. This introduces the fifth sector---the \textbf{External Sector (Rest of the World)}---and turns our tiny island into a \textbf{Small Open Economy (SOE)}.
+
+\section{What Makes an Economy a ``Small Open Economy''?}
+One morning, Crusoe, Friday, and Maya spot a massive merchant ship from the \textbf{Mainland Continent} anchored offshore. The ship carries woven cloth, iron tools, and spices, and its captain wants to buy tropical coconuts and dried fish.
+
+\begin{itemize}
+  \item \textbf{``Open'' Economy:} Goods, services, and money now cross the island's borders---the island sells goods abroad (\textbf{Exports}) and buys goods from abroad (\textbf{Imports}).
+  \item \textbf{``Small'' Economy (Price-Taker):} The Mainland Continent has millions of buyers and sellers, while our island has just three people. Whether Crusoe and Friday sell 5 coconuts or 50 coconuts, they cannot change the world price set on the Mainland. Just like a small shopkeeper at a giant wholesale market, a Small Open Economy \textbf{accepts world prices as given} (it is a \textbf{price-taker}).
+\end{itemize}
+
+\section{Exports, Imports, and Currency Exchange}
+Trading with the Mainland introduces two basic trade flows and a currency question:
+\begin{enumerate}
+  \item \textbf{Exports ($X$):} Crusoe and Friday sell their extra coconuts and dried fish to the Mainland ship. Money flows \textbf{into} the island.
+  \item \textbf{Imports ($M$):} Crusoe, Friday, and Maya buy iron axes, woven cloth, and medicine from the Mainland ship---items they cannot easily make themselves. Money flows \textbf{out of} the island.
+  \item \textbf{Exchange Rate:} On the island, people use \textbf{Shell Coins}. On the Mainland, merchants use \textbf{Gold Coins}. To trade smoothly, they need an \textbf{exchange rate}---for example, \textbf{10 Shell Coins = 1 Gold Coin}---so everyone knows how much an imported iron axe costs in local Shell Coins.
+\end{enumerate}
+
+\section{The Trade Balance and the Full Economy Formula}
+When we compare what the island sells abroad ($X$) to what it buys from abroad ($M$), we get \textbf{Net Exports ($NX = X - M$)}:
+\begin{itemize}
+  \item \textbf{Trade Surplus ($X > M$):} The island sells more abroad than it buys. Extra earnings flow into the island.
+  \item \textbf{Trade Deficit ($X < M$):} The island buys more from abroad than it sells. How can Crusoe, Friday, and Maya buy more than they sell? Either by using saved-up coins from earlier, borrowing from Mainland merchants, or receiving money sent back by an islander working on the Mainland (\textbf{remittances}).
+\end{itemize}
+
+Now we have the complete, five-sector macroeconomic formula for any open economy:
+\[
+  \text{Total Output } (Y) = C + I + G + (X - M)
+\]
+where:
+\begin{itemize}
+  \item $C$ = Household consumption
+  \item $I$ = Business investment (tools, nets, boats)
+  \item $G$ = Government spending (pier, lighthouse, rules)
+  \item $X$ = Exports (goods sold to the rest of the world)
+  \item $M$ = Imports (goods bought from the rest of the world)
+\end{itemize}
+
+\emph{(Notice why we subtract $M$: when Crusoe buys an imported iron axe, that spending is included inside $C$ or $I$, so we subtract $M$ to make sure $Y$ only counts what was actually produced on our island!)}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={rectangle, draw=primary, fill=tint, rounded corners=4pt, minimum width=3.4cm, minimum height=1.1cm, align=center, font=\sffamily\bfseries\small\color{primary}},
+    ext/.style={rectangle, draw=accent, fill=warmtint, rounded corners=4pt, minimum width=3.6cm, minimum height=1.1cm, align=center, font=\sffamily\bfseries\small\color{accent}},
+    flow/.style={->, >=Stealth, thick}
+  ]
+    \node[box] (isl) at (0,0) {Island Economy\\{\scriptsize\normalfont($C + I + G$, Shell Coins)}};
+    \node[ext] (ext) at (7.8,0) {Mainland / Rest of World\\{\scriptsize\normalfont(Price-Maker, Gold Coins)}};
+
+    \draw[flow, primary] (isl.north east) to[bend left=22] node[above, font=\scriptsize, color=primary] {Exports ($X$): Coconuts, Dried Fish (Money In)} (ext.north west);
+    \draw[flow, accent] (ext.south west) to[bend left=22] node[below, font=\scriptsize, color=accent] {Imports ($M$): Iron Axes, Cloth, Medicine (Money Out)} (isl.south east);
+    \node[font=\scriptsize\sffamily, color=slate, align=center] at (3.9,0) {Exchange Rate\\10 Shell = 1 Gold};
+  \end{tikzpicture}
+  \caption{The Small Open Economy: Cross-Border Flows and Exchange Rate Link}
+\end{figure}
+
+\moicsbox{MoICS Policy Connection}{%
+  Nepal is a classic \textbf{Small Open Economy} trading alongside two giant neighbors (India and China) and the global market. Nepal cannot dictate world prices for fuel, steel, or electronics---it is a price-taker. Meanwhile, Nepal runs a large merchandise \textbf{trade deficit} ($M > X$), which is largely paid for by \textbf{remittances} sent home by Nepali workers abroad rather than export earnings alone.
+}
+
+\takeaway{Opening the island to global trade lets our characters buy tools they cannot make themselves, turns them into global price-takers, and completes the five-sector economy: $Y = C + I + G + (X - M)$.}
+
+\slideoutline{Chapter 5: Small Open Economy (SOE)}{%
+  \textbf{Slide 5.1: Enter the Mainland Ship --- What is a Small Open Economy?}
+  \begin{itemize}
+    \item \textbf{Open Economy:} Trades goods and services with the rest of the world (Exports \& Imports).
+    \item \textbf{Small Economy (Price-Taker):} Too small to move global prices; must accept world prices as given.
+    \item \textbf{Exchange Rate:} Connects local money (Shell Coins) with foreign money (Gold Coins).
+  \end{itemize}
+  \textbf{Slide 5.2: Exports ($X$), Imports ($M$), and the Trade Balance}
+  \begin{itemize}
+    \item \textbf{Exports ($X$):} Island coconuts and fish sold abroad $\rightarrow$ income flows in.
+    \item \textbf{Imports ($M$):} Mainland iron tools and cloth bought $\rightarrow$ income flows out.
+    \item \textbf{Trade Balance ($NX = X - M$):} Trade Surplus ($X > M$) vs.\ Trade Deficit ($M > X$).
+  \end{itemize}
+  \textbf{Slide 5.3: The Complete Five-Sector Economy Formula}
+  \begin{itemize}
+    \item \textbf{The Full Formula:} $Y = C + I + G + (X - M)$.
+    \item \textbf{Why Subtract Imports ($M$)?} Because $Y$ measures only what is produced domestically on the island.
+    \item \textbf{MoICS Takeaway:} Nepal is a price-taking Small Open Economy whose import bill is heavily financed by remittances---making export growth and import substitution vital priorities for MoICS.
+  \end{itemize}
+}
+
+% ============================================================================
+% PART II
+% ============================================================================
+\part{Formal Macroeconomics, Policy, and Diagnostics}
+
+% ============================================================================
+% CHAPTER 6
+% ============================================================================
+\chapter{Measuring the Macroeconomy: Sectoral Indicators and Real vs.\ Nominal Metrics}
+
+Moving from our island story to real-world economies means tracking what each of the five sectors is doing. Here are simple, practical rules---paired with concrete examples from \textbf{Nepal} and \textbf{Sri Lanka}---that help MoICS staff read economic numbers accurately without getting fooled by misleading statistics.
+
+\section{From Island Characters to Real-World Sectors}
+Every actor from our island story matches a real-world statistical sector tracked by national statistical offices and central banks every year:
+
+\begin{table}[!ht]
+  \centering
+  \caption{Mapping Island Story Agents to Real-World Macroeconomic Sectors}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.6cm}P{3.6cm}L}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Island Story Agent} & \textbf{Real-World Sector} & \textbf{Key Indicators Monitored by Policymakers} \\
+    \midrule
+    Households (Crusoe \& Friday) & Household / Consumer Sector & Private Consumption ($C$), Household Saving Rate, Consumer Price Index (CPI), Employment \& Wages \\
+    Firms (Coconut \& Fish Producers) & Real / Business Sector & Gross Domestic Product (GDP), Sectoral Value Added (Agriculture, Industry, Services), Gross Fixed Capital Formation ($I$) \\
+    Government (Maya) & Fiscal Sector & Tax Revenue ($T$), Recurrent vs.\ Capital Expenditure ($G$), Fiscal Deficit (\% of GDP), Public Debt \\
+    Shell Coins (Exchange \& Credit) & Monetary \& Financial Sector & Broad Money Supply ($M_2$), Private Sector Credit Growth, Policy \& Lending Interest Rates \\
+    Mainland Ship (External Trade) & External Sector & Merchandise Exports ($X$) \& Imports ($M$), Trade Balance, Remittances, Current Account Balance, Foreign Exchange Reserves \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Rule 1: Count Only ``New Value Added'' (Don't Double Count)}
+When MoICS staff evaluate industrial output or export growth, one of the most common pitfalls is double counting intermediate goods along a supply chain. Imagine a Nepali carpet business:
+\begin{enumerate}
+  \item A wool farmer sells raw wool to a spinner for \textbf{NPR 5,000}.
+  \item The spinner turns it into yarn and sells it to a weaver for \textbf{NPR 12,000}.
+  \item The weaver makes a finished carpet and exports it for \textbf{NPR 30,000}.
+\end{enumerate}
+
+How much did this add to Nepal's economy?
+\begin{itemize}
+  \item \textbf{Wrong way:} $\text{NPR } 5,000 + 12,000 + 30,000 = \text{NPR } 47,000$ (this counts the wool three times!).
+  \item \textbf{Right way (Value Added):} Count only the new value created at each step:
+  \begin{itemize}
+    \item Farmer added: \textbf{NPR 5,000}
+    \item Spinner added: $\text{NPR } 12,000 - 5,000 = \mathbf{NPR\;7,000}$
+    \item Weaver added: $\text{NPR } 30,000 - 12,000 = \mathbf{NPR\;18,000}$
+    \item \textbf{Total GDP Contribution:} $5,000 + 7,000 + 18,000 = \mathbf{NPR\;30,000}$ (the final value of the carpet).
+  \end{itemize}
+\end{itemize}
+
+\moicsbox{Why MoICS Staff Care}{%
+  When Nepal imports crude soybean or palm oil, refines it, and exports it, the gross export number looks huge---but the \textbf{actual value added inside Nepal} is small because most of the value came from imported raw oil. Value-added analysis is essential when designing export subsidies or industrial incentives.
+}
+
+\section{Rule 2: ``Made Inside the Country'' (GDP) vs.\ ``Earned by Citizens'' (GNI)}
+Two closely related measures often appear in Nepal and Sri Lanka economic reports:
+\begin{itemize}
+  \item \textbf{GDP (Gross Domestic Product):} Everything produced \textbf{inside Nepal's borders}, whether by a Nepali company or a foreign-owned hotel/factory.
+  \item \textbf{GNI (Gross National Income):} Income earned by \textbf{Nepali citizens wherever they are}, including remittances sent home by Nepalis working in Qatar, Malaysia, or India, minus income paid to foreign investors at home.
+  \item \textbf{Nepal vs.\ Sri Lanka:} Because millions of Nepalis work abroad and send money home, \textbf{Nepal's GNI is noticeably higher than its GDP}. By contrast, countries that pay heavy interest on foreign loans or send corporate profits abroad often see their GNI fall below their GDP.
+\end{itemize}
+
+\section{Rule 3: Volume vs.\ Price (``Real'' vs.\ ``Nominal'')}
+Suppose Nepal exports \textbf{100 tons} of cardamom at \textbf{NPR 1,000 per ton = NPR 100,000}. Next year, Nepal exports the exact same \textbf{100 tons}, but prices double to \textbf{NPR 2,000 per ton = NPR 200,000}. Did Nepal produce twice as much cardamom? \textbf{No!} Only the price doubled.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Worked Example: Separating Volume (Real) from Price (Nominal) in Exports}
+  \small
+  \begin{tabularx}{\linewidth}{P{2.2cm}ccccC}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Year} & \textbf{Cardamom Qty} & \textbf{Price (NPR)} & \textbf{Tea Qty} & \textbf{Price (NPR)} & \textbf{Nominal Output / Real Output (NPR)} \\
+    \midrule
+    Year 1 (Base) & 100 tons & 1,000 & 200 tons & 500 & \textbf{200,000} \textbar\ \textbf{200,000} \\
+    Year 2        & 105 tons & 1,200 & 200 tons & 600 & \textbf{246,000} \textbar\ \textbf{205,000} \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{4pt}
+  {\footnotesize\color{slate}\textit{Calculations:} Year 1 (Base): $(100 \times 1{,}000) + (200 \times 500) = 200{,}000$.
+  Year 2 Nominal: $(105 \times 1{,}200) + (200 \times 600) = 246{,}000$.
+  Year 2 Real (Year 1 prices): $(105 \times 1{,}000) + (200 \times 500) = 205{,}000$.}
+\end{table}
+
+In the worked example above, \textbf{Nominal Growth} is $\frac{246{,}000 - 200{,}000}{200{,}000} = +23.0\%$ (looks like a boom!), whereas \textbf{Real Growth} is $\frac{205{,}000 - 200{,}000}{200{,}000} = +2.5\%$ (physical production barely grew---almost all of the jump was price inflation).
+
+\subsection*{Everyday Prices (CPI) vs.\ Home-Made Prices (GDP Deflator)}
+\begin{itemize}
+  \item \textbf{Consumer Price Index (CPI):} Measures the cost of a typical household shopping basket, \textbf{including imported items} like petrol, cooking oil, and medicine.
+  \item \textbf{GDP Deflator:} Measures price changes only for goods \textbf{made inside the country} (ignoring imports): $\text{Deflator} = (\text{Nominal GDP} / \text{Real GDP}) \times 100$.
+\end{itemize}
+
+\textbf{Nepal vs.\ Sri Lanka Story (2022):} In 2022, Sri Lanka ran out of foreign currency, causing its rupee to collapse. Because Sri Lanka imports fuel, food, and medicine, everyday household prices (\textbf{CPI inflation}) skyrocketed by \textbf{around 70\%}! On paper (in nominal rupees), sales looked bigger---but in real terms, Sri Lanka's economy actually \textbf{shrank by about 7.3\%} because factories couldn't get fuel or raw materials. Meanwhile, \textbf{Nepal} kept everyday inflation much calmer (around \textbf{7--8\%}) and maintained modest positive real growth ($\sim$2\%), aided by steady remittances and a fixed exchange rate with India.
+
+\takeaway{Don't let rising prices or double-counted supply chains fool you---always look at \textbf{real volume growth} and \textbf{domestic value added} to judge how well commerce and industry are truly performing.}
+
+\slideoutline{Chapter 6: Measuring the Economy Simply}{%
+  \textbf{Slide 6.1: Four Simple Rules to Read Economic Numbers}
+  \begin{enumerate}
+    \item \textbf{Match the 5 Sectors:} Households, Businesses, Government, Money/Credit, Rest of the World.
+    \item \textbf{Count Only New Value Added:} Avoid double-counting raw materials along a supply chain.
+    \item \textbf{Borders vs.\ Citizens (GDP vs.\ GNI):} Nepal's GNI $>$ GDP thanks to remittances from abroad.
+    \item \textbf{Volume vs.\ Price (Real vs.\ Nominal):} Always strip out inflation to see true production growth.
+  \end{enumerate}
+  \textbf{Slide 6.2: Value Added vs.\ Double Counting (Carpet Example)}
+  \begin{itemize}
+    \item Wool Farmer: NPR 5,000 (Value Added = 5,000)
+    \item Yarn Spinner: Sells at NPR 12,000 (Value Added = 7,000)
+    \item Carpet Exporter: Sells at NPR 30,000 (Value Added = 18,000)
+    \item \textbf{Total GDP Added:} NPR 30,000 (NOT 47,000).
+    \item \textbf{MoICS Takeaway:} High gross exports (like refined edible oils) may hide small domestic value added.
+  \end{itemize}
+  \textbf{Slide 6.3: Real vs.\ Nominal --- Nepal vs.\ Sri Lanka (2022)}
+  \begin{itemize}
+    \item \textbf{Nominal:} Includes price inflation (can make a struggling economy look like it's growing).
+    \item \textbf{Real:} Strips out inflation to measure true physical output.
+    \item \textbf{The 2022 Contrast:} Sri Lanka's CPI jumped $\sim$70\% due to expensive imports while real output shrank ($-7.3\%$); Nepal's CPI stayed near $\sim$7--8\% with modest positive real growth.
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 7
+% ============================================================================
+\chapter{Fiscal and Monetary Policy: Steering the Economy (Nepal vs.\ Sri Lanka)}
+
+Think of the economy like a car. To keep it running smoothly---neither stalling in a recession nor overheating with high inflation---policymakers use two main steering wheels: \textbf{Fiscal Policy} (controlled by the Ministry of Finance) and \textbf{Monetary Policy} (controlled by the Central Bank).
+
+For staff at the Ministry of Industry, Commerce and Supplies (MoICS), understanding these two tools is essential because every tax, customs tariff, interest rate change, and exchange rate rule directly affects factories, importers, and exporters.
+
+\section{Fiscal Policy: Taxes and Government Spending}
+\textbf{Fiscal Policy} is how the government collects money (\textbf{taxes}) and spends money (\textbf{public expenditure}) to influence the economy.
+\begin{itemize}
+  \item \textbf{Expansionary Fiscal Policy (Stepping on the Gas):} When businesses are slow and people aren't spending, the government can cut taxes or spend more on roads, dry ports, and public projects. This puts more money into people's hands and creates jobs, though it can widen the \textbf{budget deficit} if spending exceeds revenue.
+  \item \textbf{Contractionary Fiscal Policy (Tapping the Brakes):} When prices are rising too fast or government debt is getting too high, the government can raise taxes or trim non-essential spending to cool down demand.
+\end{itemize}
+
+\subsection*{The Commerce \& Trade Angle: Customs Tariffs as Fiscal vs.\ Industrial Policy}
+In developing economies like Nepal and Sri Lanka, \textbf{import duties (customs tariffs)} serve two very different purposes that sometimes clash:
+\begin{enumerate}
+  \item \textbf{Revenue Purpose (Ministry of Finance focus):} Taxing imports is an easy, reliable way to collect government revenue at border checkpoints.
+  \item \textbf{Protection \& Industrial Purpose (MoICS focus):} High tariffs on finished foreign goods protect domestic factories from cheap competition, while low tariffs on raw materials and machinery help local industries lower production costs.
+\end{enumerate}
+\textbf{The Trade-Off:} If tariffs on raw materials or industrial machinery are set too high just to raise budget revenue, Nepali manufacturers become less competitive against imported finished goods.
+
+\section{Monetary Policy: Money Supply, Interest Rates, and Exchange Rates}
+\textbf{Monetary Policy} is run by the Central Bank (Nepal Rastra Bank in Nepal; Central Bank of Sri Lanka in Sri Lanka). Its main job is to keep prices stable and ensure the banking system has enough money to support trade without causing runaway inflation.
+\begin{itemize}
+  \item \textbf{Lowering Interest Rates / Easing Credit (Stepping on the Gas):} Loans become cheaper. Businesses borrow more to expand factories, and consumers buy more goods---boosting economic activity, though potentially increasing imports and inflation.
+  \item \textbf{Raising Interest Rates / Tightening Credit (Tapping the Brakes):} Loans become expensive. People save more and spend less, which cools down inflation and reduces import demand, though it can slow down business investment.
+\end{itemize}
+
+\section{Nepal vs.\ Sri Lanka: Why the Exchange Rate Regime Changes Everything}
+How a central bank conducts monetary policy depends heavily on its \textbf{exchange rate regime}---the rules governing the value of its currency against foreign currencies. Nepal and Sri Lanka took two very different paths:
+
+\begin{table}[!ht]
+  \centering
+  \caption{Comparing Exchange Rate Regimes and Policy Trade-Offs: Nepal vs.\ Sri Lanka}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.1cm}LL}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Policy Feature} & \textbf{Nepal (Pegged Exchange Rate)} & \textbf{Sri Lanka (Managed / Flexible)} \\
+    \midrule
+    \textbf{Exchange Rate System} & \textbf{Fixed Peg to the Indian Rupee (INR):} $\text{NPR } 1.60 = \text{INR } 1.00$ (unchanged since 1993). & \textbf{Flexible / Market-Determined:} Historically heavily managed, shifted to a market-determined float in 2022--2023. \\
+    \textbf{Impact on Trade \& Prices} & \textbf{Stability \& Predictability:} Since $\sim$60--65\% of Nepal's trade is with India, exporters and importers face zero currency risk with India, and Indian prices anchor Nepal's inflation. & \textbf{Shock Absorber vs.\ Volatility:} When foreign currency runs low, the rupee depreciates---making exports cheaper abroad, but making imported fuel, food, and raw materials much more expensive at home. \\
+    \textbf{Monetary Policy Constraint} & \textbf{Limited Independence:} Because capital flows fairly freely across the open border with India, Nepal Rastra Bank cannot set interest rates completely out of line with India without triggering currency outflows or reserve loss. & \textbf{Greater Policy Autonomy (with Discipline):} The Central Bank of Sri Lanka can set independent interest rates to target inflation, provided it does not print money to finance government budget deficits. \\
+    \textbf{How External Shocks Hit} & Because the exchange rate cannot adjust automatically, external shocks show up directly in \textbf{Foreign Exchange Reserves}---forcing temporary policy tools like import restrictions or cash-margin requirements (as seen in 2022). & External shocks show up immediately in the \textbf{Exchange Rate}---a sharp depreciation of the Sri Lankan Rupee (as seen in 2022 when it fell from $\sim$200 to $\sim$360 LKR/USD) followed by high inflation. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\moicsbox{Practical Lesson for MoICS Staff (The 2022 Experience)}{%
+  In 2022, both Nepal and Sri Lanka faced surging global fuel and commodity prices after the pandemic.
+  \begin{itemize}
+    \item \textbf{Sri Lanka} had low foreign reserves, heavy foreign debt, and a history of printing money to cover large fiscal deficits. When forced to float its currency in 2022, the rupee plunged, sparking severe inflation and shortages.
+    \item \textbf{Nepal} kept its INR peg intact because it started with healthier foreign reserves, low external debt, and steady remittances. Instead of devaluing the rupee, Nepali authorities temporarily tightened bank credit and restricted luxury imports (cars, smartphones, liquor) until foreign reserves recovered.
+  \end{itemize}
+}
+
+\takeaway{Fiscal policy (taxes and public spending) and monetary policy (interest rates and exchange rates) work together to keep commerce stable---and because Nepal's rupee is pegged to the Indian Rupee, maintaining healthy foreign reserves and disciplined fiscal budgets is vital to avoid abrupt import restrictions.}
+
+\slideoutline{Chapter 7: Fiscal and Monetary Policy}{%
+  \textbf{Slide 7.1: Two Steering Wheels of the Economy}
+  \begin{itemize}
+    \item \textbf{Fiscal Policy (Ministry of Finance):} Uses Taxes ($T$) and Government Spending ($G$) to build infrastructure, support growth, or control deficits.
+    \item \textbf{Monetary Policy (Central Bank):} Uses Interest Rates and Credit Rules to keep prices stable and support business lending.
+    \item \textbf{MoICS Intersection:} Customs tariffs and credit rules directly shape factory costs, import volumes, and export competitiveness.
+  \end{itemize}
+  \textbf{Slide 7.2: Customs Tariffs --- Revenue vs.\ Industrial Growth}
+  \begin{itemize}
+    \item \textbf{Revenue Goal:} Collecting border taxes to fund the national budget.
+    \item \textbf{Industrial Goal (MoICS):} Lowering duties on raw materials/machinery while protecting domestic value-added production.
+    \item \textbf{Key Principle:} High tariffs on industrial inputs hurt domestic manufacturers and make exports uncompetitive.
+  \end{itemize}
+  \textbf{Slide 7.3: Exchange Rates \& Policy --- Nepal vs.\ Sri Lanka}
+  \begin{itemize}
+    \item \textbf{Nepal (Fixed Peg: NPR 1.60 = INR 1.00):} Price stability and predictable trade with India; shocks hit foreign exchange reserves directly (requiring credit tightening or temporary import curbs in 2022).
+    \item \textbf{Sri Lanka (Flexible Exchange Rate):} Currency adjusts automatically to external shocks; independent interest-rate policy, but when fiscal deficits are funded by money printing, currency depreciation triggers rapid inflation (2022 crisis).
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 8
+% ============================================================================
+\chapter{External Sector Mechanics: Balance of Payments and Trade Statistics}
+
+For staff at the Ministry of Industry, Commerce and Supplies (MoICS), the \textbf{External Sector} is where daily policy work meets macroeconomics. Every export promotion incentive, import restriction, or trade treaty shows up in two places: \textbf{Trade Statistics} (recorded at the border) and the \textbf{Balance of Payments} (recorded by the central bank).
+
+Let's break down how both work in simple, practical terms---and why numbers from the \textbf{Department of Customs} often differ from those published by \textbf{Nepal Rastra Bank (NRB)}.
+
+\section{What Is the Balance of Payments (BOP)?}
+Think of the \textbf{Balance of Payments (BOP)} as a country's annual household bank statement with the rest of the world. It tracks \textbf{all money flowing into the country} (credits, $+$) and \textbf{all money flowing out} (debits, $-$) during a year.
+
+The BOP is divided into three main accounts (plus reserves):
+\begin{enumerate}
+  \item \textbf{Current Account (Everyday Flows --- Goods, Services, Income \& Transfers):}
+  \begin{itemize}
+    \item \emph{Trade in Goods (Merchandise Trade):} Physical items crossing borders---exports of carpets, tea, or cardamom ($+$) minus imports of fuel, machinery, or rice ($-$).
+    \item \emph{Trade in Services:} Non-physical trade---foreign tourists spending money in Kathmandu or Colombo ($+$) minus Nepali students paying tuition abroad or freight charges paid to foreign shipping lines ($-$).
+    \item \emph{Primary Income:} Profits, dividends, and interest earned on foreign investments ($+$) minus interest paid on foreign loans or profits sent home by foreign companies ($-$).
+    \item \emph{Secondary Income (Current Transfers):} One-way money transfers with nothing shipped back---most importantly, \textbf{workers' remittances} ($+$) and foreign grants ($+$).
+  \end{itemize}
+
+  \item \textbf{Capital Account (Small One-Off Transfers):} Capital grants for infrastructure projects or debt forgiveness (usually very small in both Nepal and Sri Lanka).
+
+  \item \textbf{Financial Account (Investments \& Loans --- How a Deficit Is Paid For):}
+  \begin{itemize}
+    \item \emph{Foreign Direct Investment (FDI):} Foreign companies building factories, hydropower plants, or hotels in Nepal/Sri Lanka ($+$).
+    \item \emph{Portfolio Investment:} Foreigners buying local stocks or government bonds ($+$).
+    \item \emph{Other Investment (Loans):} Government and banks borrowing from abroad (World Bank, ADB, IMF, commercial lenders) ($+$) minus loan repayments ($-$).
+  \end{itemize}
+
+  \item \textbf{Change in Foreign Exchange (FX) Reserves (The Balancing Item):}
+  \begin{itemize}
+    \item If total money coming in from the Current, Capital, and Financial accounts exceeds money going out, the central bank's \textbf{Foreign Exchange Reserves rise} (Overall BOP Surplus).
+    \item If more money flows out than comes in, the central bank must dip into its \textbf{Foreign Exchange Reserves} to pay the difference (Overall BOP Deficit).
+  \end{itemize}
+\end{enumerate}
+
+\section{Why Customs Trade Data Differs from Central Bank (NRB) Trade Data}
+MoICS staff frequently notice that merchandise export and import figures published by the \textbf{Department of Customs (DoC) / TEPC} do not match the merchandise trade figures in \textbf{Nepal Rastra Bank's (NRB)} Balance of Payments report. Both are accurate---they simply follow different international rules:
+
+\begin{table}[!ht]
+  \centering
+  \caption{Reconciling Customs (IMTS) vs.\ Central Bank BOP (BPM6) Trade Statistics}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.0cm}LL}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Feature} & \textbf{Customs / TEPC (IMTS Standard)} & \textbf{Central Bank BOP (BPM6 Standard)} \\
+    \midrule
+    \textbf{Core Purpose} & Tracks physical movement of goods crossing the customs border (by HS code and partner country). & Tracks change of economic ownership between residents and non-residents. \\
+    \textbf{Import Valuation} & \textbf{CIF (Cost, Insurance, and Freight):} Includes the price of the good plus international shipping and insurance up to Nepal's border. & \textbf{FOB (Free on Board):} Strips out international shipping and insurance costs (moving those charges into the Services account). \\
+    \textbf{Coverage Differences} & Only records goods cleared through formal customs declarations. & Adds unrecorded/informal border trade estimates, electricity trade adjustments, and goods procured in ports (e.g., aviation fuel). \\
+    \textbf{Resulting Difference} & Customs import totals are higher than BOP import totals because CIF includes freight and insurance costs. & BOP trade deficit is slightly smaller than the Customs trade deficit due to the CIF-to-FOB adjustment. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection*{Making FOB vs.\ CIF Crystal Clear: A Concrete Shipment Example}
+When a Nepali importer buys machinery from a factory in Germany (or China), the total cost has three distinct parts:
+\begin{enumerate}
+  \item \textbf{Cost of the Machine (\$10,000):} The price of the machine itself loaded onto the ship at the exporting port.
+  \item \textbf{International Freight (\$1,200):} The ocean shipping charge from the exporting port to Kolkata/Visakhapatnam port, plus transit transport up to Nepal's border.
+  \item \textbf{Transit Insurance (\$300):} Insurance covering damage or loss while the container is traveling across the ocean and transit corridor.
+\end{enumerate}
+
+FOB and CIF simply measure the exact same shipment at two different points along its journey:
+\begin{itemize}
+  \item \textbf{FOB (Free on Board) = \$10,000:} Measures the value of the good \textbf{at the exporter's port} (includes only the product itself).
+  \item \textbf{CIF (Cost, Insurance, and Freight) = \$11,500} ($\$10{,}000 + \$1{,}200 + \$300$): Measures the value of the good \textbf{when it arrives at Nepal's border} (such as Birgunj or Bhairahawa).
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    stop/.style={rectangle, draw=primary, fill=tint, rounded corners=4pt, minimum width=3.0cm, minimum height=1.1cm, align=center, font=\sffamily\bfseries\scriptsize\color{primary}},
+    cost/.style={rectangle, draw=accent, fill=warmtint, rounded corners=3pt, minimum width=2.8cm, minimum height=0.8cm, align=center, font=\scriptsize\color{accent}}
+  ]
+    \node[stop] (exp) at (0,0) {Exporting Port\\(Germany / China)};
+    \node[cost] (mid) at (5.0,0) {Ocean Freight: \$1,200\\Transit Insurance: \$300};
+    \node[stop] (imp) at (10.2,0) {Nepal Border\\(Birgunj / Bhairahawa)};
+
+    \draw[->, >=Stealth, thick, primary] (exp) -- (mid);
+    \draw[->, >=Stealth, thick, primary] (mid) -- (imp);
+
+    \node[below=6pt of exp, font=\scriptsize\bfseries, color=primary, align=center] {FOB = \$10,000\\{\normalfont(NRB BOP Goods)}};
+    \node[below=6pt of imp, font=\scriptsize\bfseries, color=accent, align=center] {CIF = \$11,500\\{\normalfont(Customs / TEPC Imports)}};
+  \end{tikzpicture}
+  \caption{FOB vs.\ CIF Valuation Along the Import Journey}
+\end{figure}
+
+\begin{table}[!ht]
+  \centering
+  \caption{How Customs and NRB Record the \$11,500 Machinery Import}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.6cm}ccL}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Institution} & \textbf{Valuation} & \textbf{Recorded} & \textbf{Where Do the \$1,500 Shipping \& Insurance Costs Go?} \\
+    \midrule
+    Department of Customs / TEPC & CIF & \$11,500 & Included inside the Merchandise Import value so customs officers can calculate import duties on the full landed cost at the border. \\
+    Nepal Rastra Bank (BOP) & FOB & \$10,000 & Separated out and recorded under \textbf{Trade in Services (Transport \& Insurance)} in the Balance of Payments---because shipping is a service, not a physical machine! \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection*{What Does ``Under Services'' Mean in the BOP?}
+When a Nepali importer buys a machine for \$11,500 CIF, Nepal is actually paying for two completely different things in one invoice: (1) a \textbf{physical machine (\$10,000)}, and (2) \textbf{two cross-border services (\$1,500)}---ocean/land transport (\$1,200) and cargo insurance (\$300) provided by foreign shipping and insurance companies.
+
+\begin{table}[!ht]
+  \centering
+  \caption{How NRB Splits the \$11,500 Import Inside the Current Account}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.1cm}P{3.2cm}cL}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Current Account} & \textbf{BOP Line Item} & \textbf{Amount} & \textbf{Why It Goes Here} \\
+    \midrule
+    1. Goods (Merchandise Trade) & Merchandise Imports (FOB) & $-\$10{,}000$ & Records only the physical machine entering Nepal. \\
+    2. Services & Transport Services (Freight) & $-\$1{,}200$ & Records payment to a foreign shipping/trucking company for moving the container from Germany to Birgunj. \\
+    2. Services & Insurance \& Pension Services & $-\$300$ & Records payment to a foreign insurer for protecting the cargo during transit. \\
+    \midrule
+    \textbf{Total Outflow} & \textbf{Combined Current Account Impact} & $\mathbf{-\$11{,}500}$ & The total foreign currency leaving Nepal is identical (\$11,500), just sorted into two buckets. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Two Practical Nuances for MoICS Staff:}
+\begin{enumerate}
+  \item \emph{What if a Nepali company provides the transport or insurance?} If a Nepali truck company hauls the container from Kolkata port to Birgunj, or a Nepali insurer insures it, that payment stays inside Nepal (between two Nepali residents), so NRB does \textbf{not} record it as a Service import in the BOP.
+  \item \emph{Why this separation matters for policy:} Because Nepal is landlocked, \textbf{Transport Services (freight)} is consistently one of the largest deficits in Nepal's Services Account. When global container shipping rates spike, Nepal's Services deficit widens even if the physical volume of imported goods stays unchanged.
+\end{enumerate}
+
+\moicsbox{Practical Rule for MoICS Staff}{%
+  Use \textbf{Department of Customs / TEPC data} when analyzing specific products (HS codes), tariff revenues, or bilateral trade by country. Use \textbf{NRB BOP data} when analyzing the overall macroeconomy, foreign reserves, and how the trade deficit is financed.
+}
+
+\clearpage\section{Two Essential Trade Gauges: Terms of Trade and Real Exchange Rate}
+\subsection*{A. Terms of Trade (ToT): Are Our Exports Buying More or Fewer Imports?}
+\[
+  \text{Terms of Trade (ToT)} = \frac{\text{Index of Export Prices}}{\text{Index of Import Prices}} \times 100
+\]
+\begin{itemize}
+  \item \textbf{If ToT rises (improves):} Export prices rise faster than import prices---each ton of Nepali tea or Sri Lankan Ceylon tea pays for more barrels of imported fuel.
+  \item \textbf{If ToT falls (worsens):} Import prices jump faster than export prices (e.g., during the 2022 global oil and fertilizer price spike)---meaning both Nepal and Sri Lanka had to ship more exports just to buy the same amount of fuel and food.
+\end{itemize}
+
+\subsection*{B. Nominal vs.\ Real Effective Exchange Rate (NEER \& REER)}
+\begin{itemize}
+  \item \textbf{NEER (Nominal Effective Exchange Rate):} A weighted average of our currency's exchange rate against a basket of major trading partners' currencies (not just the US dollar).
+  \item \textbf{REER (Real Effective Exchange Rate):} Adjusts NEER for inflation differences between home and trading partners. If \textbf{REER rises (appreciates)} because domestic inflation is higher than trading partners' inflation while the exchange rate stays fixed, \textbf{domestic exports become more expensive and less competitive abroad}, while imports look cheaper at home.
+\end{itemize}
+
+\section{Nepal vs.\ Sri Lanka: Comparing External Sector Structures}
+Although both countries run persistent merchandise trade deficits, their Current Accounts historically behaved very differently:
+
+\begin{table}[!ht]
+  \centering
+  \caption{External Sector Structure: Nepal vs.\ Sri Lanka (Pre-2022 Crisis)}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.2cm}LL}
+    \toprule
+    \rowcolor{tint}
+    \textbf{External Indicator} & \textbf{Nepal} & \textbf{Sri Lanka (Pre-2022 Crisis)} \\
+    \midrule
+    \textbf{Merchandise Trade Balance} & Deep deficit ($\sim$25--30\% of GDP) --- heavy imports of fuel, machinery, food, and consumer goods; small export base. & Moderate deficit ($\sim$10--12\% of GDP) --- stronger merchandise exports (apparel/garments, tea, rubber) than Nepal. \\
+    \textbf{Services Balance} & Roughly balanced or small deficit (tourism inflows offset by outbound student/travel spending). & Historically strong surplus driven by high-value tourism, port logistics (Colombo), and IT services. \\
+    \textbf{Primary Income} & Small surplus/near balance (low external debt interest payments; interest earned on FX reserves). & \textbf{Large deficit} --- heavy interest payments on commercial foreign bonds (International Sovereign Bonds). \\
+    \textbf{Secondary Income (Remittances)} & \textbf{Massive surplus} ($\sim$22--25\% of GDP) --- remittances routinely cover almost the entire trade deficit. & Smaller remittance cushion ($\sim$7--8\% of GDP), which collapsed sharply in 2021--2022 due to unofficial exchange channels. \\
+    \textbf{Bottom-Line Current Account} & Often near balance, small deficit, or even surplus (e.g., shifted into surplus in FY 2023/24). & Chronic, wide current account deficits ($\sim$3--4\% of GDP) financed by expensive foreign commercial borrowing. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\takeaway{A merchandise trade deficit does not automatically cause a currency crisis if steady inflows like remittances or tourism cover it---and always remember that Customs data measures goods at the border (CIF) while BOP data measures ownership transfers (FOB).}
+
+\slideoutline{Chapter 8: External Sector \& Trade Statistics}{%
+  \textbf{Slide 8.1: Inside the Balance of Payments (BOP)}
+  \begin{itemize}
+    \item \textbf{What It Is:} A country's complete cashbook with the rest of the world (Inflows $+$ vs.\ Outflows $-$).
+    \item \textbf{Three Main Accounts:} (1) Current Account (Goods, Services, Income, Remittances); (2) Capital Account (Project grants/transfers); (3) Financial Account (FDI, foreign loans, investments).
+    \item \textbf{Bottom Line:} Overall BOP Surplus $\rightarrow$ FX Reserves rise; Overall BOP Deficit $\rightarrow$ FX Reserves fall.
+  \end{itemize}
+  \textbf{Slide 8.2: Why Customs Data $\neq$ Central Bank (NRB) Trade Data}
+  \begin{itemize}
+    \item \textbf{Customs / TEPC:} Values imports at \textbf{CIF} (Cost + Insurance + Freight); best for HS-code product analysis, tariffs, and bilateral trade.
+    \item \textbf{NRB BOP:} Values imports at \textbf{FOB} (strips shipping/insurance into Services) + adjusts for informal/electricity trade; best for macroeconomic \& reserve analysis.
+  \end{itemize}
+  \textbf{Slide 8.2B: FOB vs.\ CIF --- Same Shipment, Different Stop Points}
+  \begin{itemize}
+    \item \textbf{Example (Machine from Germany to Birgunj):} Machine at exporting port (FOB) = \$10,000; Freight = \$1,200; Insurance = \$300; Landed at Nepal border (CIF) = \$11,500.
+    \item \textbf{Who Uses Which:} DoC uses CIF (\$11,500) to assess duties; NRB uses FOB (\$10,000) for goods and places \$1,500 under Services.
+  \end{itemize}
+  \textbf{Slide 8.3: Trade Competitiveness \& Nepal vs.\ Sri Lanka}
+  \begin{itemize}
+    \item \textbf{Terms of Trade:} Export Prices / Import Prices; \textbf{REER:} tracks inflation-adjusted export competitiveness.
+    \item \textbf{Contrast:} Nepal's deep goods deficit ($\sim$25--30\% GDP) is cushioned by remittances ($\sim$22--25\% GDP); Sri Lanka's stronger exports were drained by foreign debt interest and collapsing remittances.
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 9
+% ============================================================================
+\chapter{Macroeconomic Diagnostics: Reading Strengths and Vulnerabilities}
+
+Macroeconomic diagnostics is like a medical check-up for an economy. Just as a doctor checks blood pressure, cholesterol, and oxygen levels before a heart attack occurs, policymakers monitor a handful of \textbf{vital signs} to spot whether an economy is healthy, overheating, or heading toward a crisis.
+
+For MoICS staff, reading these vital signs helps answer practical questions: Are import restrictions likely? Will foreign currency stay available for raw material imports? Is domestic demand strong enough to support new industries?
+
+\section{The Four Core Vital Signs of a Small Open Economy}
+When economists evaluate any small open economy, they look at four interconnected health checks:
+
+\begin{table}[!ht]
+  \centering
+  \caption{Four Diagnostic Pillars and Healthy Benchmarks for a Small Open Economy}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.1cm}P{2.6cm}P{2.7cm}L}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Diagnostic Pillar} & \textbf{Key Metric} & \textbf{Healthy Benchmark} & \textbf{What It Measures} \\
+    \midrule
+    1. Reserve Adequacy & Import Cover (Months) & $\ge$ 6 to 7 Months & How long the central bank can pay for vital imports (fuel, medicine, factory inputs) if inflows stop. \\
+    2. Fiscal \& Debt Health & Budget Deficit \& Debt Terms & Debt $<$ 50--60\% GDP & Whether government borrowing is low-cost and concessional or expensive commercial debt. \\
+    3. External Balance & Current Account Balance & Deficit $<$ 3--4\% GDP & Whether the country spends more abroad than it earns, and whether remittances cover the gap. \\
+    4. Monetary Stability & CPI Inflation \& FX Rate & Single-digit CPI & Whether price surges are eroding household purchasing power and export competitiveness. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection*{A. External Health: Import Cover (Foreign Exchange Reserves)}
+\begin{itemize}
+  \item \textbf{What it measures:} How many months of future imports the Central Bank can pay for using its existing Foreign Exchange (FX) Reserves, even if all export and remittance inflows stopped tomorrow.
+  \item \textbf{Rule of Thumb:} \textbf{Healthy:} 6+ months (traditional IMF benchmark is $\ge 3$ months, though import-dependent economies like Nepal target 6--7+ months); \textbf{Warning Zone:} 4--5 months; \textbf{Danger Zone:} Below 2--3 months (importers struggle to open Letters of Credit for fuel, medicine, and factory inputs).
+\end{itemize}
+
+\subsection*{B. Fiscal Health: Budget Deficit \& Public Debt}
+Key diagnostic questions: (1) Is the fiscal deficit below $\sim$3--5\% of GDP? (2) Is borrowing building productive assets (highways, hydropower, dry ports) or paying daily salaries and subsidies? (3) How much debt is owed in foreign currency?
+
+\subsection*{C. The ``Twin Deficits'' Danger}
+When a country simultaneously runs a large \textbf{Government Budget Deficit} AND a large \textbf{Current Account Deficit}, citizens buy more imported goods while the government borrows or prints money---draining foreign exchange reserves while piling up debt.
+
+\subsection*{D. Real Sector \& Price Stability: Growth vs.\ Inflation}
+A healthy South Asian developing economy pairs steady Real GDP growth ($\sim$5--7\%) with moderate CPI inflation ($\sim$4--6\%). Falling real GDP paired with double-digit inflation signals acute distress (stagflation).
+
+\section{Case Study Comparison: Why Sri Lanka Crashed in 2022 While Nepal Stabilized}
+In 2021--2022, both Nepal and Sri Lanka were hit by the exact same external shocks: COVID-19 collapsed tourism, and the 2022 global commodity shock doubled oil and fertilizer prices. Yet their outcomes were worlds apart:
+
+\begin{table}[!ht]
+  \centering
+  \caption{Diagnostic Dashboard Comparison: Sri Lanka (2021--2022) vs.\ Nepal (2021--2023)}
+  \small
+  \begin{tabularx}{\linewidth}{P{3.1cm}LL}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Diagnostic Vital Sign} & \textbf{Sri Lanka (2021--2022 Crisis)} & \textbf{Nepal (2021--2023 Recovery)} \\
+    \midrule
+    \textbf{1. FX Reserves (Import Cover)} & Collapsed to \textbf{$<$ 1 month} of imports by early 2022 $\rightarrow$ acute shortages of fuel, cooking gas, and factory inputs. & Dipped to $\sim$6.5 months in mid-2022 (down from $\sim$11+ months), then rebounded above 10--12+ months in 2023--2024. \\
+    \textbf{2. Fiscal Deficit \& Tax Base} & Severe stress: Steep 2019 tax cuts slashed revenue below 9\% of GDP; deficits topped 10--12\% of GDP, financed by central bank money printing. & Moderate deficit ($\sim$3--6\% of GDP), supported by strong tax collection ($\sim$18--20\% of GDP, largely from import-based taxes). \\
+    \textbf{3. Public Debt Structure} & Unsustainable \& commercial: Public debt exceeded \textbf{110\% of GDP}, heavily composed of expensive, short-maturity commercial foreign bonds (ISBs) $\rightarrow$ sovereign default in April 2022. & Manageable \& concessional: Public debt around \textbf{40--44\% of GDP}; foreign debt is mostly long-term, low-interest loans from World Bank, ADB, and bilateral partners. \\
+    \textbf{4. Current Account \& Remittances} & Tourism vanished and official remittances plunged as expatriates used informal channels due to an artificially fixed exchange rate. & Tourism fell, but formal remittances remained resilient ($\sim$22--25\% of GDP), cushioning the merchandise trade deficit. \\
+    \textbf{5. Policy Response \& Outcome} & Delayed adjustment until reserves ran out $\rightarrow$ sudden currency collapse, $\sim$70\% inflation, $-7.3\%$ GDP contraction, and IMF bailout. & Early warning acted upon: NRB tightened credit/import margins and MoICS temporarily restricted luxury imports in 2022 $\rightarrow$ reserves rebuilt without crisis. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Reading Nepal's Own Structural Strengths and Weaknesses}
+Even though Nepal avoided a Sri Lanka-style crisis, a good diagnostic distinguishes \textbf{short-term stability} from \textbf{long-term structural vulnerabilities}:
+
+\begin{itemize}
+  \item \textbf{Nepal's Core Strengths (Buffers):}
+  \begin{itemize}
+    \item Strong remittance inflow and healthy FX reserve cover.
+    \item Low external debt distress risk (mostly concessional multilateral loans).
+    \item Growing hydropower export potential to India and Bangladesh, reducing long-term energy import dependence.
+  \end{itemize}
+  \item \textbf{Nepal's Structural Weaknesses (Risks for MoICS):}
+  \begin{itemize}
+    \item \emph{Low export diversification \& narrow export base:} Exports cover less than 10--12\% of imports, heavily concentrated in a few commodities and markets.
+    \item \emph{Import-dependent tax revenue (The Fiscal--Import Trap):} Nearly half of government tax revenue comes from customs duties, VAT, and excise collected at the border---meaning whenever imports are restricted to save FX reserves, government revenue drops immediately.
+    \item \emph{Low capital expenditure execution:} Budget deficits often reflect slow implementation of productive infrastructure projects (roads, industrial zones) while recurrent spending stays rigid.
+  \end{itemize}
+\end{itemize}
+
+\takeaway{Economic resilience depends not just on how much a country owes, but on who it owes and on what terms (concessional vs.\ commercial) alongside the foreign exchange reserve cushion protecting essential imports.}
+
+\slideoutline{Chapter 9: Macroeconomic Diagnostics}{%
+  \textbf{Slide 9.1: Four Vital Signs of Macroeconomic Health}
+  \begin{enumerate}
+    \item \textbf{Reserve Adequacy:} Months of imports covered by FX reserves (Target: $\ge$ 6--7 months).
+    \item \textbf{Fiscal \& Debt Health:} Debt-to-GDP ratio and debt terms (concessional vs.\ commercial).
+    \item \textbf{External Balance (Twin Deficits Check):} Current account deficit vs.\ remittance and service cushions.
+    \item \textbf{Monetary Stability:} Single-digit inflation and exchange rate predictability.
+  \end{enumerate}
+  \textbf{Slide 9.2: Nepal vs.\ Sri Lanka --- The 2022 Diagnostic Contrast}
+  \begin{itemize}
+    \item \textbf{Nepal (Stable Recovery):} FX Reserves 6.5+ months import cover; Debt $\sim$42\% of GDP (concessional); currency peg maintained, reserves rebuilt.
+    \item \textbf{Sri Lanka (2022 BOP Crisis):} FX Reserves $<$ 1 month; Debt $>$ 110\% of GDP (commercial bonds); sovereign default, $\sim$70\% inflation, deep recession.
+  \end{itemize}
+  \textbf{Slide 9.3: Early Warnings \& Nepal's Structural Challenge for MoICS}
+  \begin{itemize}
+    \item \textbf{Early Warning Signs:} Twin deficits, reserves dipping below 5 months, and rising debt-service costs.
+    \item \textbf{Nepal's Fiscal--Import Trap:} Heavy reliance on import-based border taxes means import curbs protect FX reserves but shrink government revenue.
+    \item \textbf{MoICS Takeaway:} Sustainable resilience requires shifting toward domestic value-added manufacturing and diversified exports.
+  \end{itemize}
+}
+
+% ============================================================================
+% CHAPTER 10
+% ============================================================================
+\chapter{Obtaining Macroeconomic Data: Practical Guide for MoICS Staff}
+
+Knowing macroeconomic concepts is only half the job---MoICS officers also need to know \textbf{where to find reliable, up-to-date numbers} and how to avoid common traps when combining data from domestic and international portals.
+
+\section{Official Government Sources in Nepal (Primary Data)}
+Table~10.1 summarizes Nepal's primary official institutions for domestic macroeconomic and trade statistics.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Official Macroeconomic and Trade Data Sources in Nepal}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{P{3.3cm}P{3.2cm}LP{3.1cm}}
+    \toprule
+    \rowcolor{tint}
+    \textbf{Institution \& Portal} & \textbf{Flagship Publications} & \textbf{Best Used For (Specific Indicators)} & \textbf{Frequency \& Notes} \\
+    \midrule
+    \textbf{Department of Customs (DoC)} (\texttt{customs.gov.np}) & Foreign Trade Statistics (Monthly \& Annual) & Granular merchandise exports and imports by 2-, 4-, 6-, and 8-digit HS codes, partner country, customs office, and duty collected. & Monthly (by Nepali fiscal year, Shrawan--Ashadh). Imports valued at \textbf{CIF}. \\
+    \textbf{Trade and Export Promotion Centre (TEPC)} (\texttt{tepc.gov.np}) & Nepal Overseas Trade Statistics \& Trade Portal & Summary trade dashboards, top export/import commodities, bilateral trade balances, and export trend reports. & Monthly / Annual. Very user-friendly for quick MoICS briefing notes. \\
+    \textbf{Nepal Rastra Bank (NRB)} (\texttt{nrb.org.np}) & Current Macroeconomic and Financial Situation \& Quarterly Economic Bulletin & Balance of Payments (BOP), Current Account, Remittances, FX Reserves (Import Cover), CPI Inflation, Interest Rates, Credit, NEER/REER. & Monthly (released $\sim$3--4 weeks after each Nepali month ends). Uses \textbf{FOB} for BOP imports. \\
+    \textbf{National Statistics Office (NSO)} (\texttt{nsonepal.gov.np}) & National Accounts Statistics, National Industrial Survey, NLSS & Nominal \& Real GDP, Sectoral Value Added (Agriculture, Manufacturing, Trade), Gross Fixed Capital Formation ($I$), industrial census data. & Annual \& Quarterly (GDP). Uses ISIC / NSIC industry codes rather than trade HS codes. \\
+    \textbf{Ministry of Finance (MoF)} (\texttt{mof.gov.np}) & Economic Survey (Annual, pre-budget) \& Budget Speech / Red Book & Public revenue (customs, VAT, excise), recurrent vs.\ capital expenditure, fiscal deficit, public debt, and SOE performance. & Annual (published every Jestha before the federal budget). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{International Sources (For Benchmarking \& Cross-Country Comparison)}
+When comparing Nepal against Sri Lanka, India, Bangladesh, or global averages, use international databases---which convert local currencies into \textbf{US Dollars (USD)} and align data to \textbf{calendar years}:
+\begin{enumerate}
+  \item \textbf{IMF World Economic Outlook (WEO) Database} (\texttt{imf.org/en/Publications/WEO}): Best for cross-country comparisons and 5-year forecasts of Real GDP growth, CPI inflation, Current Account (\% of GDP), Fiscal Balance (\% of GDP), and Government Gross Debt (\% of GDP).
+  \item \textbf{IMF International Financial Statistics (IFS) \& Direction of Trade Statistics (DOTS)}: Best for monthly/quarterly exchange rates, FX reserves, monetary aggregates, and bilateral trade matrices across countries.
+  \item \textbf{World Bank --- World Development Indicators (WDI)} (\texttt{databank.worldbank.org}): Best for long-term historical time series (1960--present) on GDP per capita, Trade (\% of GDP), Manufacturing Value Added (\% of GDP), Remittances (\% of GDP), and Logistics Performance Index (LPI).
+  \item \textbf{World Bank WITS (World Integrated Trade Solution)} (\texttt{wits.worldbank.org}): Best for tariff schedules (MFN vs.\ preferential tariffs under SAFTA/BIMSTEC), Revealed Comparative Advantage (RCA), and trade simulation.
+  \item \textbf{UN Comtrade} (\texttt{comtradeplus.un.org}) \& \textbf{ITC Trade Map} (\texttt{trademap.org}): Best for detailed HS-code global product trade, identifying export potential, and checking \textbf{mirror statistics} (comparing what Nepal reports exporting to a partner vs.\ what that partner reports importing from Nepal).
+\end{enumerate}
+
+\section{Four Golden Rules When Pulling Data for MoICS Reports}
+\begin{enumerate}
+  \item \textbf{Watch the Calendar Mismatch (Fiscal Year vs.\ Calendar Year):} Nepal's official data (DoC, NRB, NSO, MoF) follows the \textbf{Nepali Fiscal Year} (mid-July to mid-July, e.g., FY 2024/25), whereas Sri Lanka, IMF, and World Bank mostly report in \textbf{Calendar Years} (Jan--Dec). Never mix FY and CY numbers in the same chart without labeling them clearly.
+  \item \textbf{Match the Valuation Basis (CIF vs.\ FOB):} Do not compare DoC/TEPC import totals (CIF) directly with NRB BOP import totals (FOB) without noting the difference.
+  \item \textbf{Use Constant Prices (Real) for Multi-Year Growth:} Over a 5- or 10-year period, compare \textbf{Real GDP} or \textbf{USD values} rather than nominal NPR totals so inflation does not exaggerate growth.
+  \item \textbf{Use Mirror Data to Spot Informal Trade or Under-Invoicing:} On ITC Trade Map or UN Comtrade, compare Nepal's recorded imports from a partner country against that partner's recorded exports to Nepal---large gaps can signal transit lags, valuation discrepancies, or informal cross-border flows.
+\end{enumerate}
+
+\slideoutline{Chapter 10: Obtaining Macroeconomic Data}{%
+  \textbf{Slide 10.1: Nepal's Domestic Data Ecosystem (Who Publishes What?)}
+  \begin{itemize}
+    \item \textbf{DoC / TEPC:} HS-code merchandise trade, partner countries, tariffs (Monthly, CIF).
+    \item \textbf{NRB:} BOP, Current Account, Remittances, FX Reserves, CPI, Credit (Monthly, FOB).
+    \item \textbf{NSO:} Real GDP, Sectoral Value Added, Industrial Surveys (ISIC/NSIC).
+    \item \textbf{MoF:} Economic Survey, tax revenue, public debt, capital spending (Annual).
+  \end{itemize}
+  \textbf{Slide 10.2: International Databases for Benchmarking (Nepal vs.\ Sri Lanka)}
+  \begin{itemize}
+    \item \textbf{IMF WEO:} Macro forecasts, fiscal deficits, public debt (\% of GDP).
+    \item \textbf{World Bank (WDI \& WITS):} Long-run structural indicators, manufacturing share, SAFTA/MFN tariffs.
+    \item \textbf{ITC Trade Map / UN Comtrade:} Global HS-code market share, export potential, and partner ``mirror data.''
+  \end{itemize}
+  \textbf{Slide 10.3: Four Data Hygiene Rules for MoICS Briefings}
+  \begin{enumerate}
+    \item \textbf{Check the Calendar:} Nepal Fiscal Year (mid-July--mid-July) vs.\ International Calendar Year (Jan--Dec).
+    \item \textbf{Check Valuation:} Customs Imports (CIF) vs.\ NRB BOP Imports (FOB).
+    \item \textbf{Adjust for Inflation:} Use Real growth rates for multi-year performance.
+    \item \textbf{Cross-Check Mirror Data:} Compare partner export records against domestic import records.
+  \end{enumerate}
+}
+
+% ============================================================================
+% BACK MATTER
+% ============================================================================
+\backmatter
+\chapter*{Recommended Next Steps for MoICS Training}
+\addcontentsline{toc}{chapter}{Recommended Next Steps for MoICS Training}
+
+To translate this guide into day-to-day operational capability across the Ministry of Industry, Commerce and Supplies:
+\begin{itemize}
+  \item \textbf{1-Day Applied Data Workshop:} Pair this guide with a hands-on exercise where MoICS officers pull the latest monthly NRB and DoC data to build a 1-page \emph{Nepal Trade \& Macro Diagnostic Brief}.
+  \item \textbf{Companion Module on Trade Policy Modeling:} Develop a follow-up module on \emph{Tariff Analysis \& Revealed Comparative Advantage} using World Bank WITS and ITC Trade Map.
+\end{itemize}
+
+\end{document}

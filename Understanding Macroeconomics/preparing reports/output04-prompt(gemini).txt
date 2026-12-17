@@ -1,0 +1,141 @@
+- attach 03-Foreign trade.xlsx
+
+---------------
+<prompt> (Gemini)
+---------------
+
+==> official-report-writer prepare progress report indicating strength and weaknesses of Nepal international trade.
+
+
+
+
+Gathered necessary data for the Nepal trade progress report.
+I've reviewed 03-Foreign trade.xlsx (which covers Nepal's direction of trade, SITC groups, and major commodities up through FY 2025/26 / 2082/83, ending July/Ashadh). Since you've selected a Progress Report (Type 6) on the strengths and weaknesses of Nepal's international trade, please confirm these details before I propose the outline:
+
+1.
+Office & signatory: Which ministry, department, or central body is this report for, and who will sign or submit it?
+
+2.
+Language: English, Nepali, or bilingual (and if bilingual, which is the master language)?
+
+3.
+Prescribed format: Do you have an office template or circular format to follow, or should I use the standard Progress Report outline?
+
+4.
+Period & reader: Should this cover FY 2025/26 (2082/83) annual performance (with prior-year comparison and longer-term trend from the Excel file), and who is the primary reader (e.g., Secretary, Minister, MoF, NPC)?
+
+5.
+Benchmarks / targets: The Excel file contains actual trade values only. Do you have any annual targets, policy/budget benchmarks, or other source notes to include? (Otherwise I'll mark missing target figures with [●].)
+
+Reply briefly with your preferences (e.g., "English, standard format, FY 2025/26 annual, for the Secretary"), and I'll share the proposed outline.
+
+
+
+
+
+==> go ahead
+
+
+
+
+Drafted the progress report outline and visual plan.
+Using defaults (English, standard Progress Report format, FY 2025/26 / 2082/83 annual with prior-year and multi-year trends from 03-Foreign trade.xlsx, and [●] placeholders for office name, signatory, and annual policy targets), here is the proposed outline and visual plan:
+
+Code snippet
+
+
+Proposed Outline — Progress Report on Nepal's International Trade: Strengths and Weaknesses (FY 2025/26 | 2082/83)
+Type: Progress Report | Language: English | Reader: Senior Ministry Leadership / Secretary [●]
+
+1. Cover page (office [●], report title, FY 2025/26 / 2082/83, reporting date)
+2. Executive summary                              [Fig 1: KPI highlight cards — FY 2025/26 headline totals]
+3. Introduction
+   3.1 Background and mandate [●]
+   3.2 Reporting period, data sources, and scope (FY 2006/07–2025/26; NPR & USD; SITC; major commodities)
+4. Overall trade performance and trend
+   4.1 Exports, imports, total trade, and trade balance (FY 2025/26 vs. FY 2024/25)
+   4.2 Multi-year trajectory and exchange-rate context  [Fig 2: Line chart — Exports, Imports & Trade Balance trend]
+5. Direction of trade (India, China, Other Countries)
+   5.1 Geographic shares and growth rates               [Fig 3: Stacked bar — Partner share of imports vs. exports]
+   5.2 Bilateral trade balances
+6. Commodity composition (SITC groups & major items)
+   6.1 Export structure and top export commodities      [Fig 4: Horizontal bar — Top export commodities, FY 2025/26]
+   6.2 Import structure and top import commodities      [Fig 5: Horizontal bar — Top import commodities, FY 2025/26]
+7. Strengths and weaknesses assessment
+   7.1 Key strengths (grounded in trade data)
+   7.2 Key weaknesses and structural vulnerabilities
+8. Issues and challenges (with root causes)
+9. Way forward and recommended actions (action, responsible body [●], timeline [●])
+10. Annexes (annual summary tables in NPR & USD, SITC tables, major commodity tables)
+For visuals, the default is matplotlib and seaborn in a clean professional style (300 dpi, sized for A4). Before we start drafting, please confirm:
+
+1.
+Does this outline look right, or would you like to add/remove/reorder any sections?
+
+2.
+Should we include the 5 visuals above (KPI cards + 4 charts) — and confirm if English labels, colour (not black-and-white print), and pulling directly from 03-Foreign trade.xlsx work for you?
+
+Once approved, I'll ask which section you want to draft first (or you can tell me to proceed section by section).
+
+
+
+
+
+==> approved. Also include appropriate visuals
+
+
+
+
+Integrated visual plan into the document outline.
+Approved outline and visual plan are locked in. Here's your section checklist:
+
+1.
+Cover page
+
+2.
+Executive summary (recommended last) — [Fig 1: KPI highlight cards]
+
+3.
+Introduction (3.1 Background and mandate, 3.2 Period, data sources, and scope)
+
+4.
+Overall trade performance and trend — [Fig 2: Multi-year trend line chart]
+
+5.
+Direction of trade (India, China, Other Countries) — [Fig 3: Partner share stacked bar]
+
+6.
+Commodity composition (SITC & major items) — [Fig 4: Top exports], [Fig 5: Top imports]
+
+7.
+Strengths and weaknesses assessment
+
+8.
+Issues and challenges
+
+9.
+Way forward and recommended actions
+
+10.
+Annexes
+
+Which section would you like to work on first? Give me the number or name (for example, 3 or 4).
+
+
+
+
+
+==> generate the entire content and also generate the docx file.
+
+
+
+
+Generated the comprehensive Nepal trade progress report document.
+I have generated the complete 12-page official Progress Report on Nepal's international trade (FY 2025/26 | 2082/83 BS) as a formatted Word document with 5 embedded 300 dpi charts, structured tables, footnotes, a live table of contents, and annex tables.
+
+
+nepal_international_trade_progress_report_fy2025_26
+DOCX
+
+Open
+Before circulating or printing, replace the yellow-highlighted [●] placeholders (41 across the file) with your official ministry/office name, Government of Nepal emblem, signatory details, verified legal/policy mandate, annual trade targets, and confirmed agency deadlines in Table 4. Also note that July 2025/26 (Ashadh) is blank in the USD sheet of 03-Foreign trade.xlsx, so USD YoY comparisons use the matched 11-month window (August–June); if you edit the file in Word, press Ctrl+A, then F9 to refresh the contents and cross-references.

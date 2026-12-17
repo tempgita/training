@@ -1,0 +1,6 @@
+- attach 01-रणनीतिक कार्ययोजना सम्वन्धी संक्षिप्त जानकारी_vrjjcct.pdf
+
+---------------
+<prompt>
+---------------
+/official-report-writer prepare press release using the attached file

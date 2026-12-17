@@ -1,0 +1,6 @@
+- attach 03-Foreign trade.xlsx
+
+---------------
+<prompt>
+---------------
+Generate publication ready visuals for the trade deficit status with South Asian country using the attached data.
